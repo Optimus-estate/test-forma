@@ -147,6 +147,19 @@ ul{list-style:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.sticky-cta{transition:none}}
 
+/* логотип: на компьютере в синей части, на телефоне сверху */
+.brand-in{display:none}
+@media(min-width:761px){
+  .brand-top{display:none}
+  .brand-in{display:flex;margin-bottom:22px}
+  .hero-grid{margin-top:60px}
+  .hero-grid{align-items:end}
+}
+@media(max-width:760px){
+  .hero{background-image:linear-gradient(180deg,rgba(10,18,38,.78) 0,rgba(14,24,48,.5) 90px,rgba(20,33,61,.6) 210px,#14213D 300px),url('hero-new.jpg')}
+  .brand-name,.brand-sub{text-shadow:0 1px 6px rgba(0,0,0,.8)}
+}
+
 </style>
 </head>
 <body>
@@ -154,9 +167,10 @@ ul{list-style:none}
 <section class="hero">
   <div class="hero-in">
     <nav class="lang-sw" aria-label="Language"><a id="langLink" href="https://optimus-estate.github.io/presentation-forma.ru/" hreflang="ru">RU</a><b>BG</b></nav>
-    <div class="brand"><img src="logo.png" alt="OPTIMUS ESTATE" class="hero-logo"/><div><div class="brand-name">Optimus Estate</div><div class="brand-sub">Инвестиционна компания</div></div></div>
+    <div class="brand brand-top"><img src="logo.png" alt="OPTIMUS ESTATE" class="hero-logo"/><div><div class="brand-name">Optimus Estate</div><div class="brand-sub">Инвестиционна компания</div></div></div>
     <div class="hero-grid">
       <div class="hero-text">
+        <div class="brand brand-in"><img src="logo.png" alt="OPTIMUS ESTATE" class="hero-logo"/><div><div class="brand-name">Optimus Estate</div><div class="brand-sub">Инвестиционна компания</div></div></div>
         <span class="badge-h">Само за партньори</span>
         <h1>Станете партньор на Optimus Estate</h1>
         <ul class="perks">

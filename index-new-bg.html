@@ -197,7 +197,7 @@ ul{list-style:none}
           </div>
 
           <button type="button" class="btn pres form-submit" onclick="submitForm()">Изпратете заявка</button>
-          <p class="form-note"><span id="privacyText">С натискане на бутона се съгласявате с обработката на лични данни.</span><br>В работно време отговаряме в рамките на един час.</p>
+          <p class="form-note">Използваме предоставените данни, за да обработим запитването Ви и да изпратим поисканата информация. Научете повече в нашата <a href="privacy-bg.html" target="_blank" rel="noopener">Политика за поверителност</a>.</p>
         </div>
         <div class="form-success" id="formSuccess">
           <div class="form-success-icon">✓</div>
@@ -243,17 +243,11 @@ ul{list-style:none}
 ══════════════════════════════════════════════════════════════ */
 var BG_URL       = 'https://optimus-estate.github.io/presentation-forma.ru/';  // ссылка на русскую версию страницы
 var TELEGRAM_URL = '';  // ссылка на Telegram (канал или аккаунт)
-var PRIVACY_URL  = '';  // ссылка на страницу политики конфиденциальности
 
 (function initSettings(){
   if (BG_URL) {
     var l = document.getElementById('langLink');
     if (l) l.href = BG_URL + location.search;  /* метки ?src= переходят вместе со ссылкой */
-  }
-  if (PRIVACY_URL) {
-    document.getElementById('privacyText').innerHTML =
-      'С натискане на бутона се съгласявате с обработката на лични данни съгласно ' +
-      '<a href="' + PRIVACY_URL + '" target="_blank" rel="noopener">политиката за поверителност</a>.';
   }
 })();
 

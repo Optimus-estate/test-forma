@@ -134,21 +134,19 @@ legend{font-size:14px;padding:0;margin-bottom:6px}
 .field input{width:100%;min-height:48px;padding:0 14px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none}
 .field input::placeholder{color:#8d837a}
 .field input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ffd9bd}
-.field input[aria-invalid="true"],.cats.bad .cat .cbox{border-color:#B3261E}
+.field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:#B3261E}
 .err{margin-top:6px;font-size:13px;font-weight:700;color:#B3261E}
 .err[hidden]{display:none}
 .catgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cats{margin-top:14px}
-.cat{position:relative;display:block;cursor:pointer}
-.cat input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.cbox{position:relative;display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:68px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:700;font-size:14px;line-height:1.25}
-.cbox .i{color:var(--icon);width:22px;height:22px}
-.cbox .ck{position:absolute;right:8px;top:8px;width:18px;height:18px;border-radius:50%;background:var(--orange);color:#fff;display:none;align-items:center;justify-content:center}
-.cbox .ck svg{width:12px;height:12px;stroke-width:3;fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
-.cat input:checked+.cbox{background:var(--peach);border-color:var(--orange)}
-.cat input:checked+.cbox .ck{display:flex}
-.cat input:focus-visible+.cbox,.ch input:focus-visible+.pill{outline:3px solid var(--hdr);outline-offset:2px}
-.chan{margin-top:14px}
+.ch input:focus-visible+.pill{outline:3px solid var(--hdr);outline-offset:2px}
+.opt{font-weight:400;color:var(--muted);font-size:13px}
+.req{font-style:normal;color:#B3261E}
+.field textarea{width:100%;padding:12px 14px;min-height:76px;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none;resize:vertical}
+.field textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ffd9bd}
+.field textarea::placeholder{color:#8d837a}
+.addc{display:flex;align-items:center;min-height:44px;margin-top:4px;font-weight:700;font-size:15px;color:var(--eyebrow)}
+.addc:hover{text-decoration:underline;text-underline-offset:3px}
+.chan{margin-top:12px}
 .chgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .ch{position:relative;display:block}
 .ch input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
@@ -214,7 +212,6 @@ legend{font-size:14px;padding:0;margin-bottom:6px}
   .card{margin:0;padding:26px 24px 16px;position:sticky;top:20px}
   .card h2{font-size:30px}
   .sub{font-size:15px}
-  .cbox{min-height:72px}
   .flow.is-open .cover,.flow.is-open .offer{display:block}
 }
 @media (min-width:960px) and (max-height:760px){.card{position:static}}
@@ -338,42 +335,44 @@ legend{font-size:14px;padding:0;margin-bottom:6px}
           <h2 id="formTitle" tabindex="-1">Стать партнёром</h2>
           <p class="sub">Обсудим условия и комиссию по объектам, которые интересны Вашим клиентам</p>
           <form id="f" novalidate autocomplete="on">
-            <fieldset class="cats" id="cats">
-              <legend>Как Вы работаете?</legend>
-              <div class="catgrid">
-                <label class="cat"><input type="radio" name="category" value="Агентство"/><span class="cbox"><svg class="i" aria-hidden="true"><use href="#i-building"/></svg>Агентство<span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg></span></span></label>
-                <label class="cat"><input type="radio" name="category" value="Частный брокер"/><span class="cbox"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Частный брокер<span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg></span></span></label>
-                <label class="cat"><input type="radio" name="category" value="Консультант"/><span class="cbox"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Консультант<span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg></span></span></label>
-                <label class="cat"><input type="radio" name="category" value="Другой формат"/><span class="cbox"><svg class="i" aria-hidden="true"><use href="#i-dots"/></svg>Другой формат<span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg></span></span></label>
-              </div>
-              <p class="err" id="e-cat" hidden>Выберите формат работы</p>
-            </fieldset>
-
             <div class="field">
-              <label for="f-name">Ваше имя</label>
-              <input type="text" id="f-name" name="name" autocomplete="name" placeholder="Как к Вам обращаться?" enterkeyhint="next" aria-describedby="e-name"/>
+              <label for="f-name">Ваше имя <i class="req" aria-hidden="true">*</i></label>
+              <input type="text" id="f-name" name="name" autocomplete="name" placeholder="Как к Вам обращаться?" enterkeyhint="next" aria-describedby="e-name" required/>
               <p class="err" id="e-name" hidden>Укажите имя</p>
             </div>
-
+            <div class="field">
+              <label for="f-co">Агентство или компания <i class="req" aria-hidden="true">*</i></label>
+              <input type="text" id="f-co" name="company" autocomplete="organization" placeholder="Агентство или «Частный брокер»" enterkeyhint="next" aria-describedby="e-co" required/>
+              <p class="err" id="e-co" hidden>Укажите агентство или компанию</p>
+            </div>
+            <div class="field">
+              <label for="f-ph">Телефон / WhatsApp / Telegram <i class="req" aria-hidden="true">*</i></label>
+              <input type="tel" id="f-ph" name="phone" inputmode="tel" autocomplete="tel" placeholder="+359 88 123 4567" enterkeyhint="next" aria-describedby="e-ph" required/>
+              <p class="err" id="e-ph" hidden></p>
+            </div>
             <fieldset class="chan" id="chan">
-              <legend>Удобный способ связи</legend>
+              <legend>Где Вам удобнее ответить <span class="opt">по желанию</span></legend>
               <div class="chgrid">
-                <label class="ch"><input type="radio" name="channel" value="WhatsApp" checked/><span class="pill">WhatsApp</span></label>
-                <label class="ch"><input type="radio" name="channel" value="Telegram"/><span class="pill">Telegram</span></label>
-                <label class="ch"><input type="radio" name="channel" value="Viber"/><span class="pill">Viber</span></label>
+                <label class="ch"><input type="radio" name="messenger" value="WhatsApp"/><span class="pill">WhatsApp</span></label>
+                <label class="ch"><input type="radio" name="messenger" value="Telegram"/><span class="pill">Telegram</span></label>
+                <label class="ch"><input type="radio" name="messenger" value="Viber"/><span class="pill">Viber</span></label>
               </div>
             </fieldset>
-
             <div class="field">
-              <label for="f-contact" id="contactLabel">Ваш номер в WhatsApp</label>
-              <input type="tel" id="f-contact" name="contact" inputmode="tel" autocomplete="tel" placeholder="+49 151 2345 6789" enterkeyhint="send" aria-describedby="e-contact"/>
-              <p class="err" id="e-contact" hidden></p>
+              <label for="f-mail">Email <span class="opt">по желанию</span></label>
+              <input type="email" id="f-mail" name="email" autocomplete="email" inputmode="email" placeholder="name@agency.com" enterkeyhint="next" aria-describedby="e-mail"/>
+              <p class="err" id="e-mail" hidden>Проверьте адрес email: похоже, в нём есть ошибка</p>
+            </div>
+            <button type="button" class="addc" id="addComment" aria-expanded="false" aria-controls="commentBox">+ Добавить комментарий</button>
+            <div class="field" id="commentBox" hidden>
+              <label for="f-c">Комментарий <span class="opt">по желанию</span></label>
+              <textarea id="f-c" name="comment" rows="2" placeholder="Расскажите о Ваших клиентах или задайте вопрос"></textarea>
             </div>
 
             <!-- Скрытое поле-ловушка для роботов: людям не видно, из навигации исключено -->
             <div class="hp" aria-hidden="true"><label>Не заполняйте это поле<input type="text" id="f-hp" name="contact_hp" tabindex="-1" autocomplete="off"/></label></div>
 
-            <p class="consent">Используем Ваш контакт для ответа на заявку.<span id="privacyWrap"></span></p>
+            <p class="consent">Используем Ваши данные для ответа на заявку.<span id="privacyWrap"></span></p>
             <div class="submit-wrap"><button type="submit" class="partner-cta" id="submit">Отправить заявку <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
             <p class="status" id="status" role="status" aria-live="polite"></p>
             <a class="back" href="./" id="backLink">К условиям сотрудничества</a>
@@ -513,89 +512,67 @@ mqMobile.addEventListener && mqMobile.addEventListener('change', function(){ /* 
    ФОРМА
 ════════════════════════════════════════════════════════════ */
 var form = $('f');
-var CH = {
-  WhatsApp: { label:'Ваш номер в WhatsApp', ph:'+49 151 2345 6789', type:'tel',   mode:'tel',   ac:'tel',   kind:'phone' },
-  Viber:    { label:'Ваш номер в Viber',    ph:'+49 151 2345 6789', type:'tel',   mode:'tel',   ac:'tel',   kind:'phone' },
-  Telegram: { label:'Ваш Telegram',         ph:'@username или +49 151 2345 6789', type:'text', mode:'text', ac:'off', kind:'tg' }
-};
-var draft = { category:'', name:'', channel:'WhatsApp', contacts:{} };
-var submitting = false;
+var ERR_INPUT = { 'e-name':'f-name', 'e-co':'f-co', 'e-ph':'f-ph', 'e-mail':'f-mail' };
+var PHONE_ERR = 'Укажите телефон с кодом страны, например +359 88 123 4567';
+var draft = { name:'', company:'', phone:'', messenger:'', email:'', comment:'', showComment:false };
+var submitting = false, lastMessenger = '';
 
-function radioVal(name){ var r = form.querySelector('input[name="'+name+'"]:checked'); return r ? r.value : ''; }
+function messengerVal(){ var r = form.querySelector('input[name="messenger"]:checked'); return r ? r.value : ''; }
 function setErr(id, msg){
-  var e = $(id), input = id === 'e-name' ? $('f-name') : id === 'e-contact' ? $('f-contact') : null;
-  if (msg){ e.textContent = msg; e.hidden = false; } else { e.hidden = true; }
-  if (input){ if (msg) input.setAttribute('aria-invalid','true'); else input.removeAttribute('aria-invalid'); }
-  if (id === 'e-cat') $('cats').classList.toggle('bad', !!msg);
+  var e = $(id), input = $(ERR_INPUT[id]);
+  if (msg){ e.textContent = msg; e.hidden = false; input.setAttribute('aria-invalid','true'); }
+  else { e.hidden = true; input.removeAttribute('aria-invalid'); }
+}
+function showComment(on){
+  $('commentBox').hidden = !on; $('addComment').hidden = on;
+  $('addComment').setAttribute('aria-expanded', on ? 'true' : 'false');
 }
 function saveDraft(){
-  draft.category = radioVal('category'); draft.name = $('f-name').value; draft.channel = radioVal('channel') || 'WhatsApp';
-  draft.contacts[draft.channel] = $('f-contact').value;
-  safeSet('oe_draft', JSON.stringify(draft));
-}
-function applyChannel(ch, keepValue){
-  var c = CH[ch], inp = $('f-contact');
-  $('contactLabel').textContent = c.label;
-  inp.type = c.type; inp.setAttribute('inputmode', c.mode); inp.setAttribute('autocomplete', c.ac); inp.placeholder = c.ph;
-  inp.value = (draft.contacts[ch] || '');
-  setErr('e-contact', '');
+  draft = { name:$('f-name').value, company:$('f-co').value, phone:$('f-ph').value, messenger:messengerVal(), email:$('f-mail').value, comment:$('f-c').value, showComment:!$('commentBox').hidden };
+  safeSet('oe_draft2', JSON.stringify(draft));
 }
 function restoreDraft(){
-  var raw = safeGet('oe_draft'); if (!raw) return;
+  var raw = safeGet('oe_draft2'); if (!raw) return;
   try {
     var d = JSON.parse(raw); if (!d || typeof d !== 'object') return;
-    draft = { category:d.category || '', name:d.name || '', channel: CH[d.channel] ? d.channel : 'WhatsApp', contacts: d.contacts || {} };
-    if (draft.category){ var r = form.querySelector('input[name="category"][value="'+draft.category+'"]'); if (r) r.checked = true; }
-    $('f-name').value = draft.name;
-    form.querySelector('input[name="channel"][value="'+draft.channel+'"]').checked = true;
-    applyChannel(draft.channel);
+    $('f-name').value = d.name || ''; $('f-co').value = d.company || ''; $('f-ph').value = d.phone || '';
+    $('f-mail').value = d.email || ''; $('f-c').value = d.comment || '';
+    if (d.messenger){ var r = form.querySelector('input[name="messenger"][value="'+d.messenger+'"]'); if (r){ r.checked = true; lastMessenger = d.messenger; } }
+    if (d.showComment || d.comment) showComment(true);
   } catch(e){}
 }
-function clearDraft(){ draft = { category:'', name:'', channel:'WhatsApp', contacts:{} }; safeDel('oe_draft'); }
 function resetForm(){
-  clearDraft(); form.reset();
-  form.querySelector('input[name="channel"][value="WhatsApp"]').checked = true;
-  applyChannel('WhatsApp'); ['e-cat','e-name','e-contact'].forEach(function(id){ setErr(id, ''); }); setStatus('', '');
+  safeDel('oe_draft2'); form.reset(); lastMessenger = ''; showComment(false);
+  Object.keys(ERR_INPUT).forEach(function(id){ setErr(id, ''); }); setStatus('', '');
 }
 form.addEventListener('input', function(e){
-  if (e.target.name === 'name') setErr('e-name', '');
-  if (e.target.name === 'contact') setErr('e-contact', '');
+  var map = { 'f-name':'e-name', 'f-co':'e-co', 'f-ph':'e-ph', 'f-mail':'e-mail' };
+  if (map[e.target.id]) setErr(map[e.target.id], '');
   saveDraft();
 });
-form.addEventListener('change', function(e){
-  if (e.target.name === 'category'){ setErr('e-cat', ''); saveDraft(); }
-  if (e.target.name === 'channel'){
-    /* значение прежнего канала запоминаем и не отправляем; поле показывает значение выбранного */
-    draft.contacts[draft.channel] = $('f-contact').value;
-    draft.channel = e.target.value; applyChannel(draft.channel); saveDraft();
-  }
+/* повторное нажатие на выбранный мессенджер снимает выбор (поле необязательное) */
+form.querySelectorAll('input[name="messenger"]').forEach(function(r){
+  r.addEventListener('click', function(){
+    if (r.value === lastMessenger){ r.checked = false; lastMessenger = ''; } else { lastMessenger = r.value; }
+    saveDraft();
+  });
 });
+$('addComment').addEventListener('click', function(){ showComment(true); $('f-c').focus(); saveDraft(); });
 
-/* Проверка и нормализация контакта. Возвращает { ok, error, phone, email, tg } */
+/* Телефон: допускаются пробелы, скобки, точки и дефисы; приводится к виду +359881234567 */
 function normalizePhone(v){
   var s = v.replace(/[\s().\-–—]/g, '');
   if (s.indexOf('00') === 0) s = '+' + s.slice(2);
   return /^\+[1-9]\d{7,14}$/.test(s) ? s : '';
 }
-function checkContact(ch, raw){
-  var v = (raw || '').trim(), kind = CH[ch].kind;
-  if (kind === 'phone'){
-    var p = normalizePhone(v);
-    return p ? { ok:true, phone:p } : { error:'Укажите номер с кодом страны, например +49 151 2345 6789' };
-  }
-  /* Telegram: @username или международный номер */
-  if (/^@?[A-Za-z][A-Za-z0-9_]{4,31}$/.test(v)) return { ok:true, tg:'@' + v.replace(/^@/, '') };
-  var p2 = normalizePhone(v);
-  if (p2) return { ok:true, phone:p2 };
-  return { error:'Укажите @username или номер с кодом страны' };
-}
 function validate(){
   var first = null;
-  var cat = radioVal('category'); if (!cat){ setErr('e-cat','Выберите формат работы'); first = first || form.querySelector('input[name="category"]'); } else setErr('e-cat','');
-  var name = $('f-name').value.trim(); if (!name){ setErr('e-name','Укажите имя'); first = first || $('f-name'); } else setErr('e-name','');
-  var ch = radioVal('channel') || 'WhatsApp', c = checkContact(ch, $('f-contact').value);
-  if (!c.ok){ setErr('e-contact', c.error); first = first || $('f-contact'); } else setErr('e-contact','');
-  return first ? { first:first } : { ok:true, cat:cat, name:name, ch:ch, c:c };
+  var name = $('f-name').value.trim(), co = $('f-co').value.trim(), mail = $('f-mail').value.trim(), ph = normalizePhone($('f-ph').value.trim());
+  if (!name){ setErr('e-name','Укажите имя'); first = first || $('f-name'); } else setErr('e-name','');
+  if (!co){ setErr('e-co','Укажите агентство или компанию'); first = first || $('f-co'); } else setErr('e-co','');
+  if (!ph){ setErr('e-ph', PHONE_ERR); first = first || $('f-ph'); } else setErr('e-ph','');
+  if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){ setErr('e-mail','Проверьте адрес email: похоже, в нём есть ошибка'); first = first || $('f-mail'); } else setErr('e-mail','');
+  return first ? { first:first } : { ok:true, name:name, co:co, mail:mail, ph:ph };
 }
 function setStatus(msg, cls){ var s = $('status'); s.textContent = msg; s.className = 'status' + (cls ? ' '+cls : ''); }
 function setBusy(b){
@@ -603,7 +580,7 @@ function setBusy(b){
   btn.firstChild.nodeValue = b ? 'Отправляем… ' : 'Отправить заявку ';
 }
 function showSuccess(){
-  clearDraft();
+  safeDel('oe_draft2');
   $('formWrap').hidden = true; $('thanks').hidden = false;
   if (isMobile()) window.scrollTo(0, 0);
   $('thanksTitle').focus({ preventScroll:true });
@@ -617,16 +594,17 @@ async function sendForm(){
   /* Ловушка для роботов: если скрытое поле заполнено, заявку не отправляем */
   if ($('f-hp').value){ showSuccess(); return; }
 
-  /* Соответствие ключам сценария Make: name, company, email, phone, comment, language, source.
-     Категория, канал и Telegram-имя передаются в комментарии (отдельных ключей в сценарии нет). */
-  var comment = ['Формат работы: ' + v.cat, 'Способ связи: ' + v.ch];
-  if (v.c.tg) comment.push('Telegram: ' + v.c.tg);
+  /* Ключи сценария Make не менялись: name, company, email, phone, comment, language, source.
+     Предпочитаемый мессенджер и комментарий передаются в comment. */
+  var parts = [];
+  var m = messengerVal(); if (m) parts.push('Удобный мессенджер: ' + m);
+  var c = $('f-c').value.trim(); if (c) parts.push(c);
   var payload = {
     name: v.name,
-    company: '',
-    email: '',
-    phone: v.c.phone || '',
-    comment: comment.join('\n'),
+    company: v.co,
+    email: v.mail,
+    phone: v.ph,
+    comment: parts.join('\n'),
     language: 'ru',
     source: getTracking().source
   };
@@ -659,8 +637,6 @@ $('toProgram').addEventListener('click', function(){
 
 /* ─── Запуск ─── */
 restoreDraft();
-applyChannel(radioVal('channel') || 'WhatsApp');
-if (draft.contacts[draft.channel]) $('f-contact').value = draft.contacts[draft.channel];
 var st = history.state;
 if (st && st.v === 'pres') applyOpen(typeof st.open === 'number' ? st.open : -1);
 route(true, st);

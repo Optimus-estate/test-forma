@@ -43,7 +43,7 @@ svg.i{width:22px;height:22px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
 .hdr{background:var(--hdr);color:#fff}
 .hdr-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:74px;max-width:1120px;margin:0 auto;padding:0 var(--side)}
 .brand{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none}
-.brand img{width:52px;height:auto;filter:brightness(0) invert(1)}
+.brand img{width:52px;height:auto}
 .brand span{font-size:13px;line-height:1.25;font-weight:700;letter-spacing:.01em}
 .lang{position:relative}
 .lang-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px 0 12px;border-radius:10px;font-weight:700;font-size:15px;color:#fff}
@@ -149,7 +149,7 @@ legend{font-size:14px;padding:0;margin-bottom:6px}
 .cat input:checked+.cbox .ck{display:flex}
 .cat input:focus-visible+.cbox,.ch input:focus-visible+.pill{outline:3px solid var(--hdr);outline-offset:2px}
 .chan{margin-top:14px}
-.chgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.chgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .ch{position:relative;display:block}
 .ch input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .pill{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 4px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-weight:700;font-size:13px;text-align:center;white-space:nowrap}
@@ -186,13 +186,11 @@ legend{font-size:14px;padding:0;margin-bottom:6px}
 }
 @media (max-width:359px){
   :root{--side:16px}
-  .chgrid{grid-template-columns:1fr 1fr}
   .cover h1{font-size:25px}
   .brand span{font-size:12px}
   .brand img{width:44px}
 }
-@media (max-width:389px){.chgrid{grid-template-columns:repeat(4,1fr);gap:6px}.pill{font-size:12px;padding:0 2px}}
-@media (max-width:359px){.chgrid{grid-template-columns:1fr 1fr}.pill{font-size:13px}}
+@media (max-width:359px){.pill{font-size:12px;padding:0 2px}}
 
 /* ═══ Компьютер: две колонки ═══ */
 @media (min-width:960px){
@@ -244,7 +242,7 @@ legend{font-size:14px;padding:0;margin-bottom:6px}
 <header class="hdr">
   <div class="hdr-in">
     <a class="brand" href="./" id="brand" aria-label="Optimus Estate, инвестиционная компания — к началу">
-      <img src="img/optimus-mark.png" alt="" width="52" height="53"/>
+      <img src="img/optimus-white.png" alt="" width="52" height="53"/>
       <span>Инвестиционная<br>компания</span>
     </a>
     <div class="lang" id="lang">
@@ -363,7 +361,6 @@ legend{font-size:14px;padding:0;margin-bottom:6px}
                 <label class="ch"><input type="radio" name="channel" value="WhatsApp" checked/><span class="pill">WhatsApp</span></label>
                 <label class="ch"><input type="radio" name="channel" value="Telegram"/><span class="pill">Telegram</span></label>
                 <label class="ch"><input type="radio" name="channel" value="Viber"/><span class="pill">Viber</span></label>
-                <label class="ch"><input type="radio" name="channel" value="Email"/><span class="pill">Email</span></label>
               </div>
             </fieldset>
 
@@ -519,8 +516,7 @@ var form = $('f');
 var CH = {
   WhatsApp: { label:'Ваш номер в WhatsApp', ph:'+49 151 2345 6789', type:'tel',   mode:'tel',   ac:'tel',   kind:'phone' },
   Viber:    { label:'Ваш номер в Viber',    ph:'+49 151 2345 6789', type:'tel',   mode:'tel',   ac:'tel',   kind:'phone' },
-  Telegram: { label:'Ваш Telegram',         ph:'@username или +49 151 2345 6789', type:'text', mode:'text', ac:'off', kind:'tg' },
-  Email:    { label:'Ваш email',            ph:'name@agency.com',   type:'email', mode:'email', ac:'email', kind:'email' }
+  Telegram: { label:'Ваш Telegram',         ph:'@username или +49 151 2345 6789', type:'text', mode:'text', ac:'off', kind:'tg' }
 };
 var draft = { category:'', name:'', channel:'WhatsApp', contacts:{} };
 var submitting = false;
@@ -583,11 +579,6 @@ function normalizePhone(v){
 }
 function checkContact(ch, raw){
   var v = (raw || '').trim(), kind = CH[ch].kind;
-  if (kind === 'email'){
-    if (!v) return { error:'Укажите email' };
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return { error:'Проверьте адрес email: похоже, в нём есть ошибка' };
-    return { ok:true, email:v };
-  }
   if (kind === 'phone'){
     var p = normalizePhone(v);
     return p ? { ok:true, phone:p } : { error:'Укажите номер с кодом страны, например +49 151 2345 6789' };
@@ -633,7 +624,7 @@ async function sendForm(){
   var payload = {
     name: v.name,
     company: '',
-    email: v.c.email || '',
+    email: '',
     phone: v.c.phone || '',
     comment: comment.join('\n'),
     language: 'ru',

@@ -20,8 +20,8 @@ svg{flex:none}
 .top .wrap{display:flex;align-items:center;gap:14px;height:76px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .brand img{width:56px;height:56px;object-fit:contain}
-.brand b{font-weight:800;font-size:18px;letter-spacing:.02em;display:block;line-height:1.1}
-.brand small{display:block;font-size:13.5px;color:var(--mute);line-height:1.2}
+.brand b{font-weight:800;font-size:21px;letter-spacing:.02em;display:block;line-height:1.1}
+.brand small{display:block;font-size:16px;font-weight:600;color:var(--mute);line-height:1.25;margin-top:2px}
 .lang{margin-left:auto;display:flex;gap:2px;font-weight:700;font-size:15px}
 .lang a,.lang b{display:grid;place-items:center;min-width:44px;height:44px;border-radius:8px;text-decoration:none}
 .lang b{background:#fff;border:1px solid var(--line)}

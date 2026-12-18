@@ -1,0 +1,152 @@
+/* Optimus Estate · «Бряг» — общая основа для формы и партнёрской программы.
+   Один и тот же файл лежит в test-forma/b/ и test-general-2/b/. Меняйте его в обоих проектах. */
+:root{--ink:#2E4440;--sea:#9B5B3E;--sea2:#834A30;--sand:#F4F0E8;--line:#E2DCD0;--sun:#D4A58A;--mute:#56645F;--soft:#BDC9C4;--bad:#B3261E;--tint:#EAEFEA;color-scheme:light}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{font:17px/1.55 'Sofia Sans',system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+svg{flex:none}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* шапка */
+.top{position:sticky;top:0;z-index:20;background:rgba(244,240,232,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:76px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:56px;height:56px;object-fit:contain}
+.brand b{font-weight:800;font-size:21px;letter-spacing:.02em;display:block;line-height:1.1}
+.brand small{display:block;font-size:16px;font-weight:600;color:var(--mute);line-height:1.25;margin-top:2px}
+.lang{margin-left:auto;display:flex;gap:2px;font-weight:700;font-size:15px}
+.lang a,.lang b{display:grid;place-items:center;min-width:44px;height:44px;border-radius:8px;text-decoration:none}
+.lang b{background:#fff;border:1px solid var(--line)}
+.lang a{color:var(--mute)}
+.lang a:hover{color:var(--ink);background:rgba(255,255,255,.6)}
+.top .btn{padding:0 18px;min-height:44px;font-size:15px}
+
+/* кнопки и ссылки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border:0;border-radius:10px;background-color:var(--sea);color:#fff;font:700 17px/1.2 'Sofia Sans',sans-serif;text-decoration:none;text-align:center;cursor:pointer;transition:background .15s,color .15s,transform .12s,box-shadow .12s;background-image:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 55%);box-shadow:0 3px 0 #603826,0 8px 18px rgba(155,91,62,.28)}
+.btn:hover{background-color:var(--sea2);transform:translateY(-1px);box-shadow:0 4px 0 #553222,0 12px 22px rgba(155,91,62,.32)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #553222,0 3px 8px rgba(155,91,62,.25)}
+.btn.line{background:#fff;border:2px solid var(--sea);color:var(--sea);box-shadow:0 2px 0 #E5CDBF}
+.btn.line:hover{background:var(--tint);color:var(--sea);box-shadow:0 3px 0 #E5CDBF}
+.btn.line:active{box-shadow:none}
+.btn.dark{background-color:var(--ink);box-shadow:0 3px 0 #1B2826,0 8px 18px rgba(46,68,64,.28)}
+.btn.dark:hover{background-color:#18424C}
+.btn.wait{opacity:.75;cursor:progress}
+.btn.wait::before{content:'';width:16px;height:16px;border:2px solid #fff;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2}
+.ghost{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:2px solid var(--ink);border-radius:10px;font-weight:700;text-decoration:none;white-space:nowrap;background:none;font-family:inherit;font-size:16px;color:var(--ink);cursor:pointer}
+.ghost:hover{background:var(--ink);color:#fff}
+.tlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;color:var(--sea);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;background:none;border:0;font-family:inherit;font-size:16px;cursor:pointer;padding:0}
+.tlink:hover{color:var(--sea2)}
+.who{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px;color:var(--sea)}
+.who::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--sun)}
+.loc{display:flex;gap:6px;align-items:center;font-size:15px;font-weight:700;color:var(--sea)}
+.loc svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+
+/* разделы */
+.sec{padding:88px 0}
+.head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:32px;flex-wrap:wrap}
+.head h2{font-size:clamp(30px,3.4vw,44px)}
+.head p{color:var(--mute);max-width:34em;margin-top:10px}
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font-weight:700;font-size:19px;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font-size:26px;font-weight:400;color:var(--sea);flex:none}
+.faq details[open] summary::after{content:'−'}
+.faq details p{padding:0 0 22px;color:var(--mute);max-width:44em}
+
+/* выбранная тема или проект */
+.pick{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--tint);border:1px solid #E5CDBF;border-radius:10px;padding:6px 6px 6px 14px;margin-bottom:16px;font-weight:700}
+.pick button{width:40px;height:40px;border-radius:8px;border:0;background:transparent;font-size:22px;line-height:1;color:var(--sea);cursor:pointer;flex:none}
+.pick button:hover{background:#fff}
+
+/* поля */
+.fld{margin-bottom:18px}
+.fld label,.chs legend{display:block;font-weight:700;font-size:16px;margin-bottom:8px}
+.fld input,.fld textarea{width:100%;min-height:52px;padding:12px 14px;border:1.5px solid #C9C2B4;border-radius:10px;font:16px/1.45 'Sofia Sans',sans-serif;color:var(--ink);background:#fff}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--sea);box-shadow:0 0 0 3px rgba(155,91,62,.2)}
+.fld.bad input{border-color:var(--bad)}
+.err:empty{display:none}
+.err{color:var(--bad);font-size:15px;margin-top:6px;font-weight:600}
+.err::before{content:'! ';font-weight:800}
+.hint{font-size:15px;color:var(--mute);margin-top:6px}
+.chs{border:0;padding:0;margin:0 0 14px}
+.chs-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--sand);padding:4px;border-radius:12px}
+.chs label{position:relative}
+.chs input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chs span{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:9px;font-weight:700;font-size:15px;color:var(--mute);text-align:center;padding:0 4px}
+.chs input:checked+span{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.chs input:checked+span::before{content:'✓';margin-right:4px;color:var(--sea)}
+.chs input:focus-visible+span{outline:3px solid var(--sun)}
+.more{background:none;border:0;padding:0;min-height:44px;font:600 16px 'Sofia Sans',sans-serif;color:var(--sea);text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin:-4px 0 10px}
+.wide{width:100%}
+.legal{font-size:14px;color:var(--mute);margin-top:12px;text-align:center}
+.legal a{color:var(--sea);font-weight:600}
+.net{background:#FCEDEC;border:1px solid #E7B4B0;border-radius:10px;padding:12px 14px;font-size:15.5px;margin-bottom:14px;color:#5C1410}
+.net a{color:#5C1410;font-weight:700}
+.note{background:#FFF6E0;border:1px solid #F0D58F;border-radius:10px;padding:10px 14px;font-size:15px;color:#5A4410}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* подвал */
+.foot{background:var(--ink);color:#BDC9C4;padding:40px 0;font-size:15.5px}
+.foot .wrap{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.foot img{width:52px;height:52px;filter:brightness(0) invert(1);opacity:.9}
+.foot a{color:#fff}
+
+/* закреплённая кнопка на телефоне и плашка cookies */
+.stick{display:none}
+.cookie{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:620px;margin:0 auto;background:var(--ink);color:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 12px 30px rgba(0,0,0,.3);font-size:15px}
+.cookie p{margin-bottom:12px}
+.cookie div{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.cookie button{min-height:44px;padding:0 18px;border-radius:10px;font:700 15px 'Sofia Sans',sans-serif;cursor:pointer;border:0}
+.cookie .y{background:var(--sun);color:var(--ink)}
+.cookie .n{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+
+@media(max-width:860px){
+  .wrap{padding:0 18px}
+  .top .wrap{height:62px}
+  .brand img{width:44px;height:44px}
+  .top .btn{display:none}
+  .brand small{font-size:12.5px;margin-top:1px;white-space:nowrap}
+  .sec{padding:56px 0}
+  .stick{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+  .stick.on{transform:none}
+  .stick .btn{width:100%;min-height:50px}
+  .foot{padding-bottom:96px}
+}
+@media(max-width:400px){
+  .lang a,.lang b{min-width:38px}
+  .brand b{font-size:16px}
+}
+@media(max-width:360px){
+  .chs-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* фото-мозаика реальных проектов — общий знак обеих страниц */
+.mosaic{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
+.mosaic figure{position:relative;overflow:hidden;border-radius:14px}
+.mosaic figure:first-child{grid-row:span 2}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic figcaption{position:absolute;left:12px;bottom:12px;background:rgba(46,68,64,.82);color:#fff;font-size:14px;font-weight:600;padding:5px 10px;border-radius:6px}
+@media(max-width:860px){
+  .mosaic{order:-1;margin:0 -18px 26px;grid-template-columns:1.6fr 1fr;gap:4px}
+  .mosaic figure{border-radius:0}
+  .mosaic figure:nth-child(3){display:none}
+  .mosaic figure:nth-child(2){grid-row:span 2}
+  .mosaic figcaption{font-size:13px;left:8px;bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){.btn,.btn:hover,.btn:active{transform:none}}
+@media(max-width:360px){.brand small{font-size:11px}}
+
+.brand img{width:auto!important;height:56px!important}
+@media(max-width:860px){.brand img{height:44px!important}}
+.foot img{width:auto!important;height:60px!important;filter:none!important;opacity:1!important}

@@ -6,11 +6,6 @@
 .lead{margin:20px 0 28px;font-size:19px;color:var(--mute);max-width:34em}
 .acts{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
 .after{margin-top:14px;font-size:15px;color:var(--mute);max-width:30em}
-.mosaic{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:470px}
-.mosaic figure{position:relative;overflow:hidden;border-radius:14px}
-.mosaic figure:first-child{grid-row:span 2}
-.mosaic img{width:100%;height:100%;object-fit:cover}
-.mosaic figcaption{position:absolute;left:12px;bottom:12px;background:rgba(14,46,54,.82);color:#fff;font-size:14px;font-weight:600;padding:5px 10px;border-radius:6px}
 
 /* три ответа */
 .ans{background:#fff;border-bottom:1px solid var(--line)}
@@ -82,11 +77,6 @@
 @media(max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){
   .hero .wrap{grid-template-columns:1fr;gap:0;padding-top:0;padding-bottom:32px}
-  .mosaic{order:-1;height:180px;margin:0 -18px 26px;grid-template-columns:1.6fr 1fr;gap:4px}
-  .mosaic figure{border-radius:0}
-  .mosaic figure:nth-child(3){display:none}
-  .mosaic figure:nth-child(2){grid-row:span 2}
-  .mosaic figcaption{font-size:13px;left:8px;bottom:8px}
   .lead{font-size:17.5px;margin:16px 0 22px}
   .acts{flex-direction:column;align-items:stretch;gap:6px}
   .acts .btn{width:100%}
@@ -111,3 +101,6 @@
   .formsec .wrap{grid-template-columns:1fr;gap:28px}
   .panel{padding:22px 18px;margin:0 -6px}
 }
+
+.mosaic{height:470px}
+@media(max-width:860px){.mosaic{height:180px}}

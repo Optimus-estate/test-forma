@@ -3,645 +3,170 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<title>Optimus Estate — партнёрская программа</title>
-<meta name="description" content="Продавайте недвижимость в Болгарии с нами. Работаем только через партнёров: готовим материалы, встречаем клиентов, проводим показы и сопровождаем сделку."/>
-<meta name="theme-color" content="#1C1917"/>
-<meta name="robots" content="noindex,nofollow"/><!-- тестовая версия: убрать при публикации -->
+<title>Optimus Estate — для агентств, брокеров и партнёров</title>
+<meta name="description" content="Предлагайте клиентам квартиры и дома на Южном Черноморье Болгарии. Материалы для рекламы, показы и сопровождение до сделки. Работаем только через партнёров."/>
+<meta name="robots" content="noindex"/>
 <meta property="og:type" content="website"/>
 <meta property="og:locale" content="ru_RU"/>
 <meta property="og:site_name" content="Optimus Estate"/>
-<meta property="og:title" content="Optimus Estate — партнёрская программа"/>
-<meta property="og:description" content="Работаем только через партнёров. Материалы, показы и сопровождение сделки в Болгарии."/>
-<link rel="preload" as="image" href="img/cover.webp" fetchpriority="high"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&display=swap" rel="stylesheet"/>
-<style>
-:root{
-  --bg:#FAF8F5; --hdr:#1C1917; --card:#fff; --text:#1F1B18; --muted:#59514A; --line:#E6DDD4;
-  --peach:#FFF0E3; --orange:#E85F12; --icon:#BC4B0D; --eyebrow:#A74209;
-  --sans:'Manrope',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
-  --side:20px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{font-family:var(--sans);font-size:16px;line-height:1.5;color:var(--text);background:var(--bg);font-weight:400}
-img{display:block;max-width:100%}
-a{color:inherit}
-ul{list-style:none}
-button,input{font:inherit;color:inherit}
-button{background:none;border:0;cursor:pointer}
-h1,h2,h3,b,strong,legend{font-weight:700}
-svg.i{width:22px;height:22px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;left:-9999px;top:8px;z-index:200;background:#fff;padding:10px 14px;border-radius:10px;font-weight:700}
-.skip:focus{left:12px}
-:focus-visible{outline:3px solid var(--hdr);outline-offset:3px;border-radius:8px}
-.hdr :focus-visible{outline-color:#fff}
-
-/* ═══ Шапка ═══ */
-.hdr{background:var(--hdr);color:#fff}
-.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:74px;max-width:1120px;margin:0 auto;padding:0 var(--side)}
-.brand{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none}
-.brand img{width:52px;height:auto}
-.brand span{font-size:13px;line-height:1.25;font-weight:700;letter-spacing:.01em}
-.lang{position:relative}
-.lang-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px 0 12px;border-radius:10px;font-weight:700;font-size:15px;color:#fff}
-.lang-btn:hover{background:#ffffff1a}
-.lang-btn svg.i{width:16px;height:16px;transition:transform .15s}
-.lang-btn[aria-expanded="true"] svg.i{transform:rotate(180deg)}
-.lang-menu{position:absolute;right:0;top:calc(100% + 4px);min-width:150px;padding:6px;background:#fff;color:var(--text);border-radius:12px;box-shadow:0 10px 30px #1c191733;z-index:50}
-.lang-menu[hidden]{display:none}
-.lang-menu a,.lang-menu span{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
-.lang-menu a:hover{background:var(--peach)}
-.lang-menu span{color:var(--muted)}
-
-/* ═══ Каркас ═══ */
-.page{max-width:1120px;margin:0 auto}
-.flow{display:flex;flex-direction:column}
-.form-col{display:none}
-body.view-form .pres-col{display:none}
-body.view-form .form-col{display:block}
-
-/* ═══ Обложка и предложение ═══ */
-.cover{position:relative;overflow:hidden;background:#3a332e}
-.cover img{width:100%;height:auto;aspect-ratio:390/248;object-fit:cover}
-.cover::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,25,23,.1) 0,rgba(28,25,23,.5) 40%,rgba(28,25,23,.9) 100%)}
-.cover-t{position:absolute;left:var(--side);right:var(--side);bottom:16px;z-index:1;color:#fff}
-.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--eyebrow)}
-.cover .eyebrow{color:#FFB77E}
-.cover h1{font-size:28px;line-height:1.14;margin-top:6px;letter-spacing:-.01em}
-.offer{padding:18px var(--side) 0}
-.only{font-size:17px;font-weight:700}
-.lead{margin-top:6px;font-size:15px;color:var(--muted)}
-.ctitle{display:none;padding:22px var(--side) 6px}
-.ctitle h2{font-size:28px;line-height:1.15}
-.cta-wrap{padding:18px var(--side) 6px}
-.tostart{display:none}
-
-/* ═══ Основная кнопка (как в test-general) ═══ */
-.partner-cta{display:flex;align-items:center;justify-content:center;gap:12px;min-height:50px;width:100%;padding:10px 12px;border:0;border-radius:10px;color:#2a1306;font:700 15px/1.3 Manrope,var(--sans);
-  background:linear-gradient(180deg,#ffc592,#ff9b4d 47%,#f2691b 50%,#e85f12 90%,#f2691b);
-  box-shadow:inset 0 1.5px 1px #ffffff90,inset 0 -2px 3px #0001,0 4px 0 #b54207,0 7px 9px #24170d30;cursor:pointer;position:relative;text-align:center;transition:transform 140ms,box-shadow 140ms}
-@media (hover:hover) and (pointer:fine){.partner-cta:hover{transform:translateY(-1px)}}
-.partner-cta:active{transform:translateY(3px);box-shadow:0 1px 0 #b54207}
-.partner-cta:focus-visible{outline:3px solid #1c1917;outline-offset:5px}
-.partner-cta[disabled]{opacity:.75;cursor:progress;transform:none}
-.partner-cta svg.i{width:20px;height:20px;stroke-width:2.2}
-
-/* ═══ Раскрывающиеся разделы ═══ */
-.acc{margin:18px var(--side) 0;background:var(--card);border:1px solid var(--line);border-radius:15px}
-.item+.item{border-top:1px solid var(--line)}
-.ah{font-size:inherit}
-.ab{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:0 16px;text-align:left;border-radius:14px}
-.ab:hover{background:#fbf6f1}
-.ab .ico{color:var(--icon);display:flex}
-.ab .t{flex:1;font-weight:700;font-size:16px;line-height:1.25}
-.pm{position:relative;width:18px;height:18px;flex-shrink:0}
-.pm::before,.pm::after{content:'';position:absolute;left:1px;right:1px;top:8px;height:2px;border-radius:2px;background:var(--text)}
-.pm::after{transform:rotate(90deg)}
-.ab[aria-expanded="true"] .pm::after{display:none}
-.ap{padding:2px 18px 18px 52px}
-.ap[hidden]{display:none}
-.ap li{padding:9px 0;font-size:15px;color:var(--muted);border-top:1px solid #f1e9e1}
-.ap li:first-child{border-top:0}
-.ap li b{display:block;color:var(--text);font-size:15px}
-.mini{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:4px;font-weight:700;font-size:15px;color:var(--eyebrow)}
-.mini svg.i{width:16px;height:16px;transition:transform .15s}
-.mini[aria-expanded="true"] svg.i{transform:rotate(180deg)}
-.ex{margin-top:2px}
-.ex[hidden],.tour[hidden]{display:none}
-.ex li{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid #f1e9e1}
-.ex li:first-child{border-top:0}
-.ex img{width:64px;height:40px;object-fit:cover;border-radius:6px;background:#eee}
-.ex b{font-size:14px}
-.ex small{display:block;font-size:13px;color:var(--muted)}
-.ex-note{font-size:13px;color:var(--muted);margin-top:4px}
-.tour{margin-top:2px;padding:12px 14px;background:var(--peach);border-radius:10px;font-size:14px;color:var(--text)}
-
-/* ═══ Подвал ═══ */
-.foot{padding:22px var(--side) 30px;display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--muted)}
-.foot a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--text)}
-
-/* ═══ Форма ═══ */
-.card{background:var(--card);border:1px solid var(--line);border-radius:15px;margin:16px var(--side) 28px;padding:18px 16px 12px}
-.card h2{font-size:26px;line-height:1.15;margin-top:4px;outline:none}
-.sub{margin-top:6px;font-size:14px;color:var(--muted)}
-fieldset{border:0;min-width:0}
-legend{font-size:14px;padding:0;margin-bottom:6px}
-.field{margin-top:12px}
-.field label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
-.field input{width:100%;min-height:48px;padding:0 14px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none}
-.field input::placeholder{color:#8d837a}
-.field input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ffd9bd}
-.field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:#B3261E}
-.err{margin-top:6px;font-size:13px;font-weight:700;color:#B3261E}
-.err[hidden]{display:none}
-.catgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ch input:focus-visible+.pill{outline:3px solid var(--hdr);outline-offset:2px}
-.opt{font-weight:400;color:var(--muted);font-size:13px}
-.req{font-style:normal;color:#B3261E}
-.field textarea{width:100%;padding:12px 14px;min-height:76px;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none;resize:vertical}
-.field textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ffd9bd}
-.field textarea::placeholder{color:#8d837a}
-.addc{display:flex;align-items:center;min-height:44px;margin-top:4px;font-weight:700;font-size:15px;color:var(--eyebrow)}
-.addc:hover{text-decoration:underline;text-underline-offset:3px}
-.chan{margin-top:12px}
-.chgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.ch{position:relative;display:block}
-.ch input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.pill{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 4px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-weight:700;font-size:13px;text-align:center;white-space:nowrap}
-.ch input:checked+.pill{background:var(--peach);border-color:var(--orange)}
-.consent{margin-top:12px;font-size:13px;color:var(--muted)}
-.consent a{text-decoration:underline;font-weight:700;color:var(--text)}
-.submit-wrap{margin-top:10px;padding-bottom:6px}
-.status{min-height:0;margin-top:10px;font-size:14px;font-weight:700}
-.status:empty{display:none}
-.status.bad{color:#B3261E;background:#fdeceb;border-radius:10px;padding:10px 12px}
-.status.busy{color:var(--muted)}
-.back{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:2px;font-weight:700;font-size:15px;color:var(--eyebrow);text-decoration:none}
-.back:hover{text-decoration:underline;text-underline-offset:3px}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.thanks img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;margin-bottom:16px}
-.thanks p{margin-top:8px;color:var(--muted)}
-.thanks .partner-cta{margin-top:20px}
-.thanks[hidden],#formWrap[hidden]{display:none}
-
-/* ═══ Компактный вид на телефоне, когда раскрыт раздел ═══ */
-@media (max-width:959px){
-  .flow.is-open .cover,.flow.is-open .offer{display:none}
-  .flow.is-open .ctitle{display:block}
-  .flow.is-open .acc{order:1;margin-top:8px}
-  .flow.is-open .cta-wrap{order:2;padding-top:20px}
-  .flow.is-open .tostart{order:3;display:flex;align-items:center;justify-content:center;min-height:44px;margin:4px var(--side) 0;font-weight:700;font-size:15px;color:var(--eyebrow);text-decoration:none}
-  .flow.is-open .foot{order:4}
-  .flow.is-open .tostart:hover{text-decoration:underline}
-}
-@media (min-width:600px) and (max-width:959px){
-  .page{max-width:600px}
-  .cover img{aspect-ratio:3/2}
-  .cover{border-radius:0 0 15px 15px}
-}
-@media (max-width:359px){
-  :root{--side:16px}
-  .cover h1{font-size:25px}
-  .brand span{font-size:12px}
-  .brand img{width:44px}
-}
-@media (max-width:359px){.pill{font-size:12px;padding:0 2px}}
-
-/* ═══ Компьютер: две колонки ═══ */
-@media (min-width:960px){
-  :root{--side:0px}
-  .hdr-in{height:80px;padding:0 32px}
-  .page{padding:32px 32px 40px}
-  .grid{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:32px;align-items:start}
-  .form-col{display:block}
-  body.view-form .pres-col{display:block}
-  .cover{border-radius:15px}
-  .cover img{aspect-ratio:auto;height:330px}
-  .cover-t{left:28px;right:28px;bottom:24px}
-  .cover h1{font-size:38px;max-width:560px}
-  .offer{padding-top:22px}
-  .only{font-size:19px}
-  .lead{font-size:16px;max-width:560px}
-  .cta-wrap{padding:20px 0 4px;max-width:420px}
-  .acc{margin:24px 0 0}
-  .ab{min-height:62px}
-  .foot{padding:26px 0 0}
-  .card{margin:0;padding:26px 24px 16px;position:sticky;top:20px}
-  .card h2{font-size:30px}
-  .sub{font-size:15px}
-  .flow.is-open .cover,.flow.is-open .offer{display:block}
-}
-@media (min-width:960px) and (max-height:760px){.card{position:static}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style>
+<meta property="og:title" content="Optimus Estate — для агентств, брокеров и партнёров"/>
+<meta property="og:description" content="Предлагайте клиентам квартиры и дома на Южном Черноморье Болгарии. Материалы для рекламы, показы и сопровождение до сделки. Работаем только через партнёров."/>
+<meta property="og:url" content="https://optimus-estate.github.io/presentation-forma.ru/"/>
+<meta property="og:image" content="https://optimus-estate.github.io/presentation-forma.ru/b/pomorie.jpg"/>
+<link rel="icon" href="b/logo.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Sofia+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="b/style.css"/>
 </head>
 <body>
-<a class="skip" href="#main">Перейти к содержимому</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
-    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/><path d="M9 6.5h5.5a3 3 0 0 1 0 6h-5a3 3 0 0 0 0 6H15"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.7v5.3c0 4.3-2.9 7.4-7 9-4.1-1.6-7-4.7-7-9V6.2z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.6"/></symbol>
-    <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 12.5h17"/></symbol>
-    <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3.5" width="9" height="17" rx="1"/><path d="M14 9h4.5a.5.5 0 0 1 .5.5v11M8.5 7.5h2M8.5 11h2M8.5 14.5h2M16.5 13h.01M16.5 16.5h.01"/></symbol>
-    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.5-3.6 3.2-5.5 7-5.5s6.5 1.9 7 5.5"/></symbol>
-    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/><path d="M8.5 9h7M8.5 12h4.5"/></symbol>
-    <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
-  </defs>
-</svg>
-
-<header class="hdr">
-  <div class="hdr-in">
-    <a class="brand" href="./" id="brand" aria-label="Optimus Estate, инвестиционная компания — к началу">
-      <img src="img/optimus-white.png" alt="" width="52" height="53"/>
-      <span>Инвестиционная<br>компания</span>
-    </a>
-    <div class="lang" id="lang">
-      <button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Язык: русский">RU <svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></button>
-      <div class="lang-menu" id="langMenu" hidden>
-        <span aria-current="true">RU · Русский</span>
-        <a id="bgLink" href="https://optimus-estate.github.io/presentation-forma.bg/" hreflang="bg" lang="bg">BG · Български</a>
-      </div>
-    </div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="b/logo.png" alt="" width="40" height="40"/><span>Optimus Estate</span></a>
+    <nav class="lang" aria-label="Язык"><a id="langOther" href="index-bg.html" hreflang="bg">BG</a><b aria-current="true">RU</b></nav>
+    <a class="btn" href="#partner-form">Запросить условия</a>
   </div>
 </header>
 
-<main class="page" id="main">
-  <div class="grid">
-    <section class="pres-col" id="pres" aria-label="Партнёрская программа">
-      <div class="flow" id="flow">
-        <div class="cover">
-          <img src="img/cover.webp" width="1200" height="800" alt="Жилой комплекс у моря на побережье Болгарии" fetchpriority="high"/>
-          <div class="cover-t"><p class="eyebrow">Партнёрская программа</p><h1>Продавайте недвижимость в&nbsp;Болгарии с&nbsp;нами</h1></div>
-        </div>
-        <div class="offer">
-          <p class="only">Работаем только через партнёров</p>
-          <p class="lead">Готовим материалы для рекламы, встречаем Ваших клиентов и проводим показы. Сопровождаем сделку и гарантируем выплату согласованной комиссии</p>
-        </div>
-        <div class="ctitle"><h2 id="ctitle">Условия работы</h2></div>
-        <div class="cta-wrap"><button type="button" class="partner-cta" id="ctaMain">Получить условия сотрудничества <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
-
-        <div class="acc" id="acc">
-          <div class="item">
-            <h2 class="ah"><button type="button" class="ab" id="b1" aria-expanded="false" aria-controls="p1"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span><span class="t">Объекты на побережье</span><span class="pm" aria-hidden="true"></span></button></h2>
-            <div class="ap" id="p1" role="region" aria-labelledby="b1" hidden>
-              <ul>
-                <li><b>Апартаменты и дома.</b> Новостройки и вторичная недвижимость напрямую от собственников.</li>
-                <li><b>Где работаем.</b> Бургас, Поморие, Равда, Несебр, Солнечный Берег и Святой Влас.</li>
-                <li><b>Что получаете Вы.</b> Подберём объекты под запрос клиента и подготовим материалы для рекламы.</li>
-              </ul>
-              <button type="button" class="mini" id="exBtn" aria-expanded="false" aria-controls="exList">Посмотреть примеры объектов <svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></button>
-              <div class="ex" id="exList" hidden>
-                <ul>
-                  <li><img src="img/t-apollon.webp" alt="" width="64" height="40" loading="lazy"/><span><b>Аполлон</b><small>Равда, Несебр</small></span></li>
-                  <li><img src="img/t-tarsis.webp" alt="" width="64" height="40" loading="lazy"/><span><b>Тарсис</b><small>Солнечный Берег</small></span></li>
-                  <li><img src="img/t-secondary.webp" alt="" width="64" height="40" loading="lazy"/><span><b>Вторичный рынок</b><small>Всё побережье</small></span></li>
-                  <li><img src="img/t-pomorie.webp" alt="" width="64" height="40" loading="lazy"/><span><b>Pomorie Luxury Village</b><small>Поморие</small></span></li>
-                  <li><img src="img/t-belleair.webp" alt="" width="64" height="40" loading="lazy"/><span><b>Belle Air</b><small>Святой Влас</small></span></li>
-                  <li><img src="img/t-central.webp" alt="" width="64" height="40" loading="lazy"/><span><b>Central Park</b><small>Бургас</small></span></li>
-                </ul>
-                <p class="ex-note">Примеры проектов. Наличие уточняем при обращении.</p>
-              </div>
-            </div>
-          </div>
-          <div class="item">
-            <h2 class="ah"><button type="button" class="ab" id="b2" aria-expanded="false" aria-controls="p2"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-route"/></svg></span><span class="t">Как мы работаем</span><span class="pm" aria-hidden="true"></span></button></h2>
-            <div class="ap" id="p2" role="region" aria-labelledby="b2" hidden>
-              <ul>
-                <li><b>Вы работаете в Болгарии.</b> Подбираем объекты под запрос и проводим показы вместе с Вами.</li>
-                <li><b>Вы направляете клиента из-за рубежа.</b> Встречаем клиента, организуем проживание, показы и обратный трансфер. Сообщаем Вам итоги.</li>
-                <li><b>Вы приезжаете с клиентом или группой.</b> Заранее согласуем маршрут и график показов.</li>
-              </ul>
-              <button type="button" class="mini" id="tourBtn" aria-expanded="false" aria-controls="tourTxt">Условия ознакомительного тура <svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></button>
-              <p class="tour" id="tourTxt" hidden>Тур рассчитан на три ночи. При покупке недвижимости проживание и трансфер для покупателя бесплатны. Если сделка не состоялась, клиент оплачивает проживание и трансфер. Условия для групп согласуем отдельно.</p>
-            </div>
-          </div>
-          <div class="item">
-            <h2 class="ah"><button type="button" class="ab" id="b3" aria-expanded="false" aria-controls="p3"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="t">Клиент и комиссия</span><span class="pm" aria-hidden="true"></span></button></h2>
-            <div class="ap" id="p3" role="region" aria-labelledby="b3" hidden>
-              <ul>
-                <li><b>Работаем только через партнёров.</b> Не продаём недвижимость напрямую покупателям.</li>
-                <li><b>Закрепляем клиента за Вами.</b> При первом показе фиксируем, что покупатель пришёл по Вашей рекомендации.</li>
-                <li><b>Гарантируем выплату комиссии.</b> Размер зависит от объекта. Заранее согласуем с Вами сумму и порядок выплаты.</li>
-              </ul>
-            </div>
-          </div>
-          <div class="item">
-            <h2 class="ah"><button type="button" class="ab" id="b4" aria-expanded="false" aria-controls="p4"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-brief"/></svg></span><span class="t">Услуги для клиентов</span><span class="pm" aria-hidden="true"></span></button></h2>
-            <div class="ap" id="p4" role="region" aria-labelledby="b4" hidden>
-              <ul>
-                <li><b>Адвокат.</b> Сопровождение сделки, регистрация фирмы, помощь в получении ВНЖ и ПМЖ, страхование. Все услуги адвоката оплачиваются отдельно.</li>
-                <li><b>Дизайн и ремонт.</b> Организуем разработку проекта, ремонт и меблировку.</li>
-                <li><b>Управление и аренда.</b> Поможем подготовить апартамент к сдаче и возьмём на себя управление.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <a class="tostart" href="./" id="toStart">К началу</a>
-        <div class="foot"><a href="mailto:optimusbg@mail.ru">optimusbg@mail.ru</a><span>© Optimus Estate</span></div>
-      </div>
-    </section>
-
-    <section class="form-col" id="partner-form" aria-label="Заявка на сотрудничество">
-      <div class="card" id="card">
-        <div id="formWrap">
-          <p class="eyebrow">Заявка на сотрудничество</p>
-          <h2 id="formTitle" tabindex="-1">Стать партнёром</h2>
-          <p class="sub">Обсудим условия и комиссию по объектам, которые интересны Вашим клиентам</p>
-          <form id="f" novalidate autocomplete="on">
-            <div class="field">
-              <label for="f-name">Ваше имя <i class="req" aria-hidden="true">*</i></label>
-              <input type="text" id="f-name" name="name" autocomplete="name" placeholder="Как к Вам обращаться?" enterkeyhint="next" aria-describedby="e-name" required/>
-              <p class="err" id="e-name" hidden>Укажите имя</p>
-            </div>
-            <div class="field">
-              <label for="f-co">Агентство или компания <i class="req" aria-hidden="true">*</i></label>
-              <input type="text" id="f-co" name="company" autocomplete="organization" placeholder="Агентство или «Частный брокер»" enterkeyhint="next" aria-describedby="e-co" required/>
-              <p class="err" id="e-co" hidden>Укажите агентство или компанию</p>
-            </div>
-            <div class="field">
-              <label for="f-ph">Телефон / WhatsApp / Telegram <i class="req" aria-hidden="true">*</i></label>
-              <input type="tel" id="f-ph" name="phone" inputmode="tel" autocomplete="tel" placeholder="+359 88 123 4567" enterkeyhint="next" aria-describedby="e-ph" required/>
-              <p class="err" id="e-ph" hidden></p>
-            </div>
-            <fieldset class="chan" id="chan">
-              <legend>Где Вам удобнее ответить <span class="opt">по желанию</span></legend>
-              <div class="chgrid">
-                <label class="ch"><input type="radio" name="messenger" value="WhatsApp"/><span class="pill">WhatsApp</span></label>
-                <label class="ch"><input type="radio" name="messenger" value="Telegram"/><span class="pill">Telegram</span></label>
-                <label class="ch"><input type="radio" name="messenger" value="Viber"/><span class="pill">Viber</span></label>
-              </div>
-            </fieldset>
-            <div class="field">
-              <label for="f-mail">Email <span class="opt">по желанию</span></label>
-              <input type="email" id="f-mail" name="email" autocomplete="email" inputmode="email" placeholder="name@agency.com" enterkeyhint="next" aria-describedby="e-mail"/>
-              <p class="err" id="e-mail" hidden>Проверьте адрес email: похоже, в нём есть ошибка</p>
-            </div>
-            <button type="button" class="addc" id="addComment" aria-expanded="false" aria-controls="commentBox">+ Добавить комментарий</button>
-            <div class="field" id="commentBox" hidden>
-              <label for="f-c">Комментарий <span class="opt">по желанию</span></label>
-              <textarea id="f-c" name="comment" rows="2" placeholder="Расскажите о Ваших клиентах или задайте вопрос"></textarea>
-            </div>
-
-            <!-- Скрытое поле-ловушка для роботов: людям не видно, из навигации исключено -->
-            <div class="hp" aria-hidden="true"><label>Не заполняйте это поле<input type="text" id="f-hp" name="contact_hp" tabindex="-1" autocomplete="off"/></label></div>
-
-            <p class="consent">Используем Ваши данные для ответа на заявку.<span id="privacyWrap"></span></p>
-            <div class="submit-wrap"><button type="submit" class="partner-cta" id="submit">Отправить заявку <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
-            <p class="status" id="status" role="status" aria-live="polite"></p>
-            <a class="back" href="./" id="backLink">К условиям сотрудничества</a>
-          </form>
-        </div>
-
-        <div class="thanks" id="thanks" hidden>
-          <img src="img/thanks.webp" width="800" height="533" alt="Дома у моря на побережье Болгарии" loading="lazy"/>
-          <h2 id="thanksTitle" tabindex="-1">Спасибо за заявку!</h2>
-          <p>Свяжемся с Вами выбранным способом, обсудим условия и ответим на вопросы о сотрудничестве</p>
-          <button type="button" class="partner-cta" id="toProgram">Вернуться к программе <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-        </div>
-      </div>
-    </section>
+<main>
+<section class="hero" data-hide-stick>
+  <div class="wrap">
+    <div>
+      <p class="who">Для агентств, брокеров и партнёров</p>
+      <h1>Предлагайте клиентам квартиры и дома на Южном Черноморье Болгарии</h1>
+      <p class="lead">Предоставляем Вам материалы для рекламы, организуем показы и сопровождаем до завершения сделки. Работаем только через партнёров.</p>
+      <a class="btn" href="#partner-form">Запросить презентации и условия <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="after">Мы свяжемся с Вами и пришлём презентации, актуальные цены и условия партнёрства.</p>
+    </div>
+    <div class="mosaic">
+      <figure><img src="b/pomorie.jpg" alt="Дома в Pomorie Luxury Village" style="object-position:30% 60%" fetchpriority="high"/><figcaption>Поморие</figcaption></figure>
+      <figure><img src="b/centralpark.jpg" alt="Комплекс Central Park в Бургасе"/><figcaption>Бургас</figcaption></figure>
+      <figure><img src="b/resort.jpg" alt="Комплекс с бассейном у моря"/><figcaption>Курортные локации</figcaption></figure>
+    </div>
   </div>
+</section>
+
+<section class="ans" aria-label="Коротко о сотрудничестве">
+  <div class="wrap">
+    <div class="an"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><h2>Объекты и материалы</h2><p>Новые комплексы, дома и готовые квартиры от Бургаса до Святого Власа. Вы получаете презентации и актуальные цены, чтобы предложить их клиенту.</p></div>
+    <div class="an key"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><h2>Клиент закреплён за Вами</h2><p>При первом показе закрепляем клиента за Вами. <strong>Гарантируем выплату согласованной комиссии.</strong></p><p>Её размер зависит от объекта: Вы получите его вместе с условиями.</p></div>
+    <div class="an"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/></svg><h2>Показы и сделка</h2><p>Организуем показы на месте и сопровождаем Вас и клиента до завершения сделки.</p></div>
+  </div>
+</section>
+
+<section class="noclient">
+  <div class="wrap">
+    <p><b>Пока нет покупателя?</b> Запросите материалы сейчас, чтобы они были под рукой, когда появится запрос.</p>
+    <a class="ghost" href="#partner-form">К заявке</a>
+  </div>
+</section>
+
+<section class="sec" id="projects">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Проекты, с которыми мы работаем</h2><p>Что Вы можете предложить клиенту. Наличие и цены подтверждаются по запросу.</p></div>
+      <div class="arrows"><button type="button" id="prev" aria-label="Предыдущий проект">‹</button><button type="button" id="next" aria-label="Следующий проект">›</button></div>
+    </div>
+    <ul class="cards" id="cards" tabindex="0">
+      <li class="card"><div class="ph"><img src="b/pomorie.jpg" alt="Pomorie Luxury Village" loading="lazy" width="800" height="600" style="object-position:center 70%"/></div>
+        <div class="cb"><span class="loc"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Поморие</span><h3>Pomorie Luxury Village</h3><span class="ty">Дома с собственным участком</span><p class="ds">Комплекс домов у моря для круглогодичного проживания.</p>
+        <div class="get"><span>Презентация и цены</span><a href="#partner-form">Запросить →</a></div></div></li>
+      <li class="card"><div class="ph"><img src="b/belleair.jpg" alt="Belle Air" loading="lazy" width="800" height="600"/></div>
+        <div class="cb"><span class="loc"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Святой Влас</span><h3>Belle Air</h3><span class="ty">Квартиры премиум-класса</span><p class="ds">Спокойный и престижный район над морем.</p>
+        <div class="get"><span>Презентация и цены</span><a href="#partner-form">Запросить →</a></div></div></li>
+      <li class="card"><div class="ph"><img src="b/centralpark.jpg" alt="Central Park" loading="lazy" width="800" height="600"/></div>
+        <div class="cb"><span class="loc"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Бургас</span><h3>Central Park</h3><span class="ty">Квартиры для круглогодичного проживания</span><p class="ds">Современный комплекс в развивающемся районе.</p>
+        <div class="get"><span>Презентация и цены</span><a href="#partner-form">Запросить →</a></div></div></li>
+      <li class="card"><div class="ph logo"><img src="b/apollon-logo.jpg" alt="Логотип Аполлон" loading="lazy" width="800" height="600"/><span class="note">Фото в презентации</span></div>
+        <div class="cb"><span class="loc"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Равда</span><h3>Аполлон</h3><span class="ty">Студии, 1, 2 и 3 спальни</span><p class="ds">Семейный комплекс у моря в тихом районе.</p>
+        <div class="get"><span>Презентация и цены</span><a href="#partner-form">Запросить →</a></div></div></li>
+      <li class="card"><div class="ph logo"><img src="b/tarsis-logo.jpg" alt="Логотип Тарсис" loading="lazy" width="800" height="600"/><span class="note">Фото в презентации</span></div>
+        <div class="cb"><span class="loc"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Солнечный Берег</span><h3>Тарсис</h3><span class="ty">Студии, 1 и 2 спальни</span><p class="ds">Курортный комплекс с бассейнами, ресторанами и SPA.</p>
+        <div class="get"><span>Презентация и цены</span><a href="#partner-form">Запросить →</a></div></div></li>
+      <li class="card"><div class="ph"><img src="b/resort.jpg" alt="Вторичный рынок" loading="lazy" width="800" height="600"/></div>
+        <div class="cb"><span class="loc"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Курортные локации</span><h3>Вторичный рынок</h3><span class="ty">Готовые квартиры у моря</span><p class="ds">Студии и квартиры разных форматов.</p>
+        <div class="get"><span>Презентация и цены</span><a href="#partner-form">Запросить →</a></div></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec how">
+  <div class="wrap">
+    <div class="head"><div><h2>Как мы работаем вместе</h2><p>Вы поддерживаете связь с клиентом. Мы берём на себя показы и организацию сделки.</p></div></div>
+    <ol class="steps"><li><h3>Вы сообщаете пожелания клиента</h3><p>Локация, тип объекта и бюджет, если они известны.</p></li><li><h3>Подбираем объекты и организуем показы</h3><p>Вы получаете презентации и актуальные цены по выбранным вариантам.</p></li><li><h3>Закрепляем клиента за Вами</h3><p>Это происходит при первом показе.</p></li><li><h3>Сопровождаем сделку</h3><p>После неё Вы получаете согласованную комиссию.</p></li></ol>
+    <p class="extra"><b>При необходимости и для клиента:</b> ремонт и меблировка, а после покупки — управление арендой. Условия по запросу.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head"><h2>Частые вопросы</h2></div>
+    <div class="faq"><details><summary>Когда клиент закрепляется за мной?</summary><p>При первом показе. После этого клиент остаётся Вашим, и при сделке Вы получаете согласованную комиссию.</p></details><details><summary>Какой размер комиссии?</summary><p>Зависит от объекта. Мы пришлём условия вместе с презентациями и актуальными ценами.</p></details><details><summary>Нужен ли мне уже готовый клиент?</summary><p>Нет. Можно запросить материалы заранее и связаться с нами, когда появится запрос.</p></details><details><summary>Вы работаете с покупателями напрямую?</summary><p>Нет. Продаём только через партнёров: агентства и брокеров.</p></details><details><summary>Кто оплачивает услуги адвоката?</summary><p>Услуги адвоката оплачиваются отдельно.</p></details></div>
+  </div>
+</section>
+
+<section class="formsec" id="partner-form" data-hide-stick>
+  <div class="wrap">
+    <div class="intro">
+      <h2>Запросить презентации и условия</h2>
+      <p>Два поля: имя и контакт. Без обязательств — сначала познакомьтесь с условиями.</p>
+      <ul class="youget"><li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Презентации проектов</li><li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Актуальные цены</li><li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Условия партнёрства и комиссия</li></ul>
+    </div>
+    <div class="panel">
+<form id="pf" novalidate>
+  <div class="fld">
+    <label for="f-name">Ваше имя</label>
+    <input id="f-name" name="name" autocomplete="name" autocapitalize="words" aria-describedby="f-name-err" placeholder="Иван Петров"/>
+    <p class="err" id="f-name-err" aria-live="polite"></p>
+  </div>
+  <fieldset class="chs">
+    <legend>Куда прислать материалы?</legend>
+    <div class="chs-row"><label><input type="radio" name="ch" value="email" checked/><span>Email</span></label><label><input type="radio" name="ch" value="whatsapp"/><span>WhatsApp</span></label><label><input type="radio" name="ch" value="viber"/><span>Viber</span></label><label><input type="radio" name="ch" value="telegram"/><span>Telegram</span></label></div>
+  </fieldset>
+  <div class="fld">
+    <label for="f-contact" id="f-contact-label">Email</label>
+    <input id="f-contact" name="contact" type="email" inputmode="email" autocomplete="email" placeholder="name@agency.com" aria-describedby="f-hint f-contact-err"/>
+    <p class="hint" id="f-hint">Пришлём презентации и условия на этот email.</p>
+    <p class="err" id="f-contact-err" aria-live="polite"></p>
+  </div>
+  <button type="button" class="more" id="f-more" aria-expanded="false" aria-controls="f-extra">Добавить агентство или вопрос (по желанию)</button>
+  <div id="f-extra" hidden>
+    <div class="fld"><label for="f-company">Агентство</label><input id="f-company" name="company" autocomplete="organization"/></div>
+    <div class="fld"><label for="f-comment">Вопрос или комментарий</label><textarea id="f-comment" name="comment" rows="3"></textarea></div>
+  </div>
+  <div class="hp" aria-hidden="true"><label for="f-hp">Не заполняйте это поле</label><input id="f-hp" name="contact_hp" tabindex="-1" autocomplete="off"/></div>
+  <p class="net" id="f-net" tabindex="-1" role="alert" hidden><b>Заявка не отправлена.</b> Нет связи с сервером. Введённое сохранено: попробуйте ещё раз или напишите нам на optimusbg@mail.ru.</p>
+  <button id="f-btn" class="btn wide" type="submit"><span>Отправить заявку</span></button>
+  <p class="legal">Нажимая кнопку, Вы соглашаетесь на обработку персональных данных.<span id="privacyWrap"></span></p>
+</form>
+<div id="f-ok" class="ok" tabindex="-1" hidden>
+  <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="m14 25 7 7 14-15"/></svg>
+  <h3>Спасибо, <span id="ok-name"></span>!</h3>
+  <p>Заявка получена. Мы свяжемся с Вами <span id="ok-where"></span> и пришлём презентации, актуальные цены и условия партнёрства.</p>
+  <p class="small">Если клиент уже хочет на показ, скажите нам при разговоре: мы его организуем.</p>
+  <button type="button" class="linkbtn" id="f-again">Отправить новую заявку</button>
+</div>
+    </div>
+  </div>
+</section>
 </main>
 
-<script>
-/* ════════════════════════════════════════════════════════════
-   НАСТРОЙКИ — значения, которые можно менять
-════════════════════════════════════════════════════════════ */
-/* Адрес обработчика заявок (Make). Адрес и названия ключей не менять: на них настроен сценарий. */
-var WEBHOOK_URL  = 'https://hook.eu1.make.com/vf7uazlhhd35js8xf3p72676dhhsjnzo';
-var BG_URL       = 'https://optimus-estate.github.io/presentation-forma.bg/';  /* болгарская версия, метки ?src= переходят вместе со ссылкой */
-var PRIVACY_URL  = 'privacy-ru.html';   /* русская политика конфиденциальности (в той же папке) */
-var REQUEST_TIMEOUT_MS = 15000;
-var MAIL = 'optimusbg@mail.ru';
+<footer>
+  <div class="wrap">
+    <img src="b/logo.png" alt="Optimus Estate" width="44" height="44"/>
+    <span>Пишите нам: <a href="mailto:optimusbg@mail.ru">optimusbg@mail.ru</a></span>
+    <span>© Optimus Estate</span>
+  </div>
+</footer>
 
-var $ = function(id){ return document.getElementById(id); };
-var mqMobile = window.matchMedia('(max-width:959px)');
-function isMobile(){ return mqMobile.matches; }
-function safeGet(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } }
-function safeSet(k, v){ try { sessionStorage.setItem(k, v); } catch(e){} }
-function safeDel(k){ try { sessionStorage.removeItem(k); } catch(e){} }
+<div class="stick"><a class="btn" href="#partner-form">Запросить презентации и условия</a></div>
 
-/* ─── Источник заявки (?src=…): запоминается на время визита ─── */
-function getTracking(){
-  var src = '';
-  function clean(v){ return (v || '').replace(/[^A-Za-z0-9_\-]/g, '').slice(0, 60); }
-  try { src = clean(new URLSearchParams(location.search).get('src')); } catch(e){}
-  try { if (src) sessionStorage.setItem('optimus_src', src); else src = sessionStorage.getItem('optimus_src') || ''; } catch(e){}
-  return { source: src || 'direct' };
-}
-getTracking();
+<div class="cookie" id="cookieBar" hidden>
+  <p>Мы используем файлы cookie Meta, чтобы оценивать эффективность рекламы. Вы согласны?</p>
+  <div><button type="button" class="n" data-v="no">Отказаться</button><button type="button" class="y" data-v="yes">Принять</button></div>
+</div>
 
-/* ─── Язык ─── */
-(function(){
-  var btn = $('langBtn'), menu = $('langMenu');
-  $('bgLink').href = BG_URL + location.search;
-  function close(){ menu.hidden = true; btn.setAttribute('aria-expanded','false'); }
-  btn.addEventListener('click', function(){ var o = menu.hidden; menu.hidden = !o; btn.setAttribute('aria-expanded', o ? 'true' : 'false'); });
-  document.addEventListener('click', function(e){ if (!$('lang').contains(e.target)) close(); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !menu.hidden){ close(); btn.focus(); } });
-})();
-if (PRIVACY_URL){
-  $('privacyWrap').innerHTML = ' <a href="'+PRIVACY_URL+'" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a>';
-}
-
-/* ════════════════════════════════════════════════════════════
-   РАЗДЕЛЫ (аккордеон)
-════════════════════════════════════════════════════════════ */
-var openIdx = -1;
-var btns = [1,2,3,4].map(function(n){ return $('b'+n); });
-var panels = [1,2,3,4].map(function(n){ return $('p'+n); });
-var flow = $('flow');
-
-function applyOpen(i){
-  openIdx = i;
-  btns.forEach(function(b, k){ var on = k === i; b.setAttribute('aria-expanded', on ? 'true' : 'false'); panels[k].hidden = !on; });
-  flow.classList.toggle('is-open', i >= 0);
-}
-function toggleSection(i){
-  var b = btns[i];
-  var before = b.getBoundingClientRect().top;
-  applyOpen(openIdx === i ? -1 : i);
-  /* заголовок выбранного раздела остаётся на том же месте экрана при смене высоты */
-  var after = b.getBoundingClientRect().top;
-  if (after !== before) window.scrollBy(0, after - before);
-  if (openIdx < 0 && isMobile() && window.scrollY < 4) window.scrollTo(0, 0);
-}
-btns.forEach(function(b, i){ b.addEventListener('click', function(){ toggleSection(i); }); });
-function disclosure(btnId, boxId){
-  var b = $(btnId), x = $(boxId);
-  b.addEventListener('click', function(){ var o = x.hidden; x.hidden = !o; b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
-}
-disclosure('exBtn','exList'); disclosure('tourBtn','tourTxt');
-$('toStart').addEventListener('click', function(e){ e.preventDefault(); applyOpen(-1); window.scrollTo(0, 0); });
-
-/* ════════════════════════════════════════════════════════════
-   ПЕРЕХОДЫ: презентация ⇄ заявка (#partner-form)
-════════════════════════════════════════════════════════════ */
-var pushed = false;   /* в этой вкладке мы сами перешли из презентации к заявке */
-function baseUrl(){ return location.pathname + location.search; }
-function saveView(){ try { history.replaceState({ v:'pres', open:openIdx, y:window.scrollY }, '', baseUrl() + location.hash); } catch(e){} }
-function showForm(focusField){
-  document.body.classList.add('view-form');
-  if (isMobile()){
-    window.scrollTo(0, 0);
-    var t = $('thanks').hidden ? $('formTitle') : $('thanksTitle');
-    if (focusField !== false) t.focus({ preventScroll:true });
-  } else if (focusField !== false){
-    var f = $('thanks').hidden ? $('f-name') : $('thanksTitle');
-    f.focus();
-    var r = $('card').getBoundingClientRect();
-    if (r.top < 0 || r.bottom > innerHeight) $('card').scrollIntoView({ block:'nearest' });
-  }
-}
-function showPres(state){
-  document.body.classList.remove('view-form');
-  if (state && state.v === 'pres'){ applyOpen(typeof state.open === 'number' ? state.open : -1); window.scrollTo(0, state.y || 0); }
-}
-function route(initial, state){
-  if (location.hash === '#partner-form') showForm(!initial); else showPres(state);
-}
-function openForm(){
-  saveView();
-  history.pushState({ v:'form' }, '', baseUrl() + '#partner-form');
-  pushed = true;
-  route(false);
-}
-function closeForm(){
-  if (pushed && history.state && history.state.v === 'form'){ history.back(); return; }
-  history.replaceState({ v:'pres', open:-1, y:0 }, '', baseUrl());
-  pushed = false; route(false, { v:'pres', open:-1, y:0 });
-}
-$('ctaMain').addEventListener('click', openForm);
-$('backLink').addEventListener('click', function(e){ e.preventDefault(); closeForm(); });
-$('brand').addEventListener('click', function(e){
-  e.preventDefault();
-  if (location.hash === '#partner-form') closeForm(); else { applyOpen(-1); window.scrollTo(0, 0); }
-});
-window.addEventListener('popstate', function(e){ pushed = !!(e.state && e.state.v === 'form'); route(false, e.state); });
-if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-mqMobile.addEventListener && mqMobile.addEventListener('change', function(){ /* при смене раскладки остаёмся на текущем экране */ });
-
-/* ════════════════════════════════════════════════════════════
-   ФОРМА
-════════════════════════════════════════════════════════════ */
-var form = $('f');
-var ERR_INPUT = { 'e-name':'f-name', 'e-co':'f-co', 'e-ph':'f-ph', 'e-mail':'f-mail' };
-var PHONE_ERR = 'Укажите телефон с кодом страны, например +359 88 123 4567';
-var draft = { name:'', company:'', phone:'', messenger:'', email:'', comment:'', showComment:false };
-var submitting = false, lastMessenger = '';
-
-function messengerVal(){ var r = form.querySelector('input[name="messenger"]:checked'); return r ? r.value : ''; }
-function setErr(id, msg){
-  var e = $(id), input = $(ERR_INPUT[id]);
-  if (msg){ e.textContent = msg; e.hidden = false; input.setAttribute('aria-invalid','true'); }
-  else { e.hidden = true; input.removeAttribute('aria-invalid'); }
-}
-function showComment(on){
-  $('commentBox').hidden = !on; $('addComment').hidden = on;
-  $('addComment').setAttribute('aria-expanded', on ? 'true' : 'false');
-}
-function saveDraft(){
-  draft = { name:$('f-name').value, company:$('f-co').value, phone:$('f-ph').value, messenger:messengerVal(), email:$('f-mail').value, comment:$('f-c').value, showComment:!$('commentBox').hidden };
-  safeSet('oe_draft2', JSON.stringify(draft));
-}
-function restoreDraft(){
-  var raw = safeGet('oe_draft2'); if (!raw) return;
-  try {
-    var d = JSON.parse(raw); if (!d || typeof d !== 'object') return;
-    $('f-name').value = d.name || ''; $('f-co').value = d.company || ''; $('f-ph').value = d.phone || '';
-    $('f-mail').value = d.email || ''; $('f-c').value = d.comment || '';
-    if (d.messenger){ var r = form.querySelector('input[name="messenger"][value="'+d.messenger+'"]'); if (r){ r.checked = true; lastMessenger = d.messenger; } }
-    if (d.showComment || d.comment) showComment(true);
-  } catch(e){}
-}
-function resetForm(){
-  safeDel('oe_draft2'); form.reset(); lastMessenger = ''; showComment(false);
-  Object.keys(ERR_INPUT).forEach(function(id){ setErr(id, ''); }); setStatus('', '');
-}
-form.addEventListener('input', function(e){
-  var map = { 'f-name':'e-name', 'f-co':'e-co', 'f-ph':'e-ph', 'f-mail':'e-mail' };
-  if (map[e.target.id]) setErr(map[e.target.id], '');
-  saveDraft();
-});
-/* повторное нажатие на выбранный мессенджер снимает выбор (поле необязательное) */
-form.querySelectorAll('input[name="messenger"]').forEach(function(r){
-  r.addEventListener('click', function(){
-    if (r.value === lastMessenger){ r.checked = false; lastMessenger = ''; } else { lastMessenger = r.value; }
-    saveDraft();
-  });
-});
-$('addComment').addEventListener('click', function(){ showComment(true); $('f-c').focus(); saveDraft(); });
-
-/* Телефон: допускаются пробелы, скобки, точки и дефисы; приводится к виду +359881234567 */
-function normalizePhone(v){
-  var s = v.replace(/[\s().\-–—]/g, '');
-  if (s.indexOf('00') === 0) s = '+' + s.slice(2);
-  return /^\+[1-9]\d{7,14}$/.test(s) ? s : '';
-}
-function validate(){
-  var first = null;
-  var name = $('f-name').value.trim(), co = $('f-co').value.trim(), mail = $('f-mail').value.trim(), ph = normalizePhone($('f-ph').value.trim());
-  if (!name){ setErr('e-name','Укажите имя'); first = first || $('f-name'); } else setErr('e-name','');
-  if (!co){ setErr('e-co','Укажите агентство или компанию'); first = first || $('f-co'); } else setErr('e-co','');
-  if (!ph){ setErr('e-ph', PHONE_ERR); first = first || $('f-ph'); } else setErr('e-ph','');
-  if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){ setErr('e-mail','Проверьте адрес email: похоже, в нём есть ошибка'); first = first || $('f-mail'); } else setErr('e-mail','');
-  return first ? { first:first } : { ok:true, name:name, co:co, mail:mail, ph:ph };
-}
-function setStatus(msg, cls){ var s = $('status'); s.textContent = msg; s.className = 'status' + (cls ? ' '+cls : ''); }
-function setBusy(b){
-  submitting = b; var btn = $('submit'); btn.disabled = b;
-  btn.firstChild.nodeValue = b ? 'Отправляем… ' : 'Отправить заявку ';
-}
-function showSuccess(){
-  safeDel('oe_draft2');
-  $('formWrap').hidden = true; $('thanks').hidden = false;
-  if (isMobile()) window.scrollTo(0, 0);
-  $('thanksTitle').focus({ preventScroll:true });
-}
-form.addEventListener('submit', function(e){ e.preventDefault(); sendForm(); });
-
-async function sendForm(){
-  if (submitting) return;
-  var v = validate();
-  if (!v.ok){ v.first.focus(); return; }
-  /* Ловушка для роботов: если скрытое поле заполнено, заявку не отправляем */
-  if ($('f-hp').value){ showSuccess(); return; }
-
-  /* Ключи сценария Make не менялись: name, company, email, phone, comment, language, source.
-     Предпочитаемый мессенджер и комментарий передаются в comment. */
-  var parts = [];
-  var m = messengerVal(); if (m) parts.push('Удобный мессенджер: ' + m);
-  var c = $('f-c').value.trim(); if (c) parts.push(c);
-  var payload = {
-    name: v.name,
-    company: v.co,
-    email: v.mail,
-    phone: v.ph,
-    comment: parts.join('\n'),
-    language: 'ru',
-    source: getTracking().source
-  };
-
-  setBusy(true); setStatus('Отправляем…', 'busy');
-  var ctrl = ('AbortController' in window) ? new AbortController() : null;
-  var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, REQUEST_TIMEOUT_MS);
-  try {
-    var resp = await fetch(WEBHOOK_URL, {
-      method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(payload),
-      signal: ctrl ? ctrl.signal : undefined
-    });
-    clearTimeout(timer);
-    if (!resp.ok) throw new Error('Webhook error: ' + resp.status);
-    setBusy(false); setStatus('', ''); showSuccess();
-  } catch (err){
-    clearTimeout(timer); setBusy(false);
-    if (err && err.name === 'AbortError'){
-      setStatus('Не удалось подтвердить получение заявки. Проверьте соединение и повторите попытку или напишите нам на ' + MAIL, 'bad');
-    } else {
-      setStatus('Не удалось отправить заявку. Повторите попытку или напишите нам на ' + MAIL, 'bad');
-    }
-  }
-}
-
-$('toProgram').addEventListener('click', function(){
-  resetForm(); $('thanks').hidden = true; $('formWrap').hidden = false;
-  if (isMobile()) closeForm(); else { closeForm(); window.scrollTo(0, 0); }
-});
-
-/* ─── Запуск ─── */
-restoreDraft();
-var st = history.state;
-if (st && st.v === 'pres') applyOpen(typeof st.open === 'number' ? st.open : -1);
-route(true, st);
-if (location.hash === '#partner-form' && !isMobile()){ /* прямая ссылка на компьютере: форма уже на экране, ставим фокус */ $('f-name').focus({ preventScroll:true }); }
-if (st && st.v === 'pres' && location.hash !== '#partner-form') window.scrollTo(0, st.y || 0);
-</script>
+<script>window.OE_CFG = {"lang": "ru", "otherLangUrl": "index-bg.html", "privacyUrl": "privacy-ru.html", "t": {"send": "Отправить заявку", "sending": "Отправка…", "privacy": "Политика конфиденциальности", "channelNote": "Канал связи:", "errName": "Пожалуйста, напишите Ваше имя.", "errEmailEmpty": "Пожалуйста, введите email.", "errContactEmpty": "Пожалуйста, введите контакт.", "errEmail": "Проверьте email: похоже, в нём ошибка.", "errPhone": "Введите номер с кодом страны, например +359 88 123 4567.", "errTg": "Введите @имя пользователя или номер.", "ch": {"email": {"name": "email", "label": "Email", "type": "email", "mode": "email", "ac": "email", "ph": "name@agency.com", "hint": "Пришлём презентации и условия на этот email.", "where": "по email"}, "whatsapp": {"name": "WhatsApp", "label": "Номер в WhatsApp", "type": "tel", "mode": "tel", "ac": "tel", "ph": "+359 88 123 4567", "hint": "Напишем Вам в WhatsApp и пришлём файлы туда. Номер с кодом страны.", "where": "в WhatsApp"}, "viber": {"name": "Viber", "label": "Номер в Viber", "type": "tel", "mode": "tel", "ac": "tel", "ph": "+359 88 123 4567", "hint": "Напишем Вам в Viber и пришлём файлы туда. Номер с кодом страны.", "where": "в Viber"}, "telegram": {"name": "Telegram", "label": "Имя пользователя или номер в Telegram", "type": "text", "mode": "text", "ac": "off", "ph": "@username или +359…", "hint": "Напишем Вам в Telegram и пришлём файлы туда.", "where": "в Telegram"}}}};</script>
+<script src="b/form.js"></script>
 </body>
 </html>

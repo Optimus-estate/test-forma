@@ -116,7 +116,7 @@ svg{flex:none}
   .top .wrap{height:62px}
   .brand img{width:44px;height:44px}
   .top .btn{display:none}
-  .brand small{display:none}
+  .brand small{font-size:12.5px;margin-top:1px;white-space:nowrap}
   .sec{padding:56px 0}
   .stick{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
   .stick.on{transform:none}
@@ -145,3 +145,4 @@ svg{flex:none}
   .mosaic figcaption{font-size:13px;left:8px;bottom:8px}
 }
 @media(prefers-reduced-motion:reduce){.btn,.btn:hover,.btn:active{transform:none}}
+@media(max-width:360px){.brand small{font-size:11px}}

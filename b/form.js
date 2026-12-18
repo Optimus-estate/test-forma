@@ -6,6 +6,10 @@
   var T = CFG.t;
   var WEBHOOK_URL = 'https://hook.eu1.make.com/vf7uazlhhd35js8xf3p72676dhhsjnzo';
   var TIMEOUT_MS = 15000;
+  /* Реальная отправка только на рабочих адресах presentation-forma.*. На тестовой странице — демонстрация
+     без сети (?demo=error показывает ошибку связи). */
+  var LIVE = /\/presentation-forma\./.test(location.pathname);
+  var DEMO_ERR = /[?&]demo=error/.test(location.search);
   var $ = function (id) { return document.getElementById(id); };
   function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { return null; } }
 
@@ -18,16 +22,31 @@
   }
   getSource();
 
-  /* ── Переключатель языка переносит метки ?src= ── */
-  var other = $('langOther');
-  if (other) other.href = CFG.otherLangUrl + location.search;
+  /* ── Выбранный проект (ключ не зависит от порядка карточек) ── */
+  var project = '';
+  function setLangLink() {
+    var other = $('langOther'); if (!other) return;
+    var q = new URLSearchParams(location.search);
+    if (project) q.set('project', project); else q.delete('project');
+    q.delete('demo');
+    var qs = q.toString();
+    other.href = CFG.otherLangUrl + (qs ? '?' + qs : '') + (location.hash || '');
+  }
+  function setProject(k) {
+    project = (k && CFG.projects[k]) ? k : '';
+    var box = $('f-pick');
+    box.hidden = !project;
+    $('f-pick-t').textContent = project ? T.pickPre + CFG.projects[project] : '';
+    setLangLink();
+  }
+  window.addEventListener('hashchange', setLangLink);
 
   /* ── Политика конфиденциальности ── */
   if (CFG.privacyUrl) $('privacyWrap').innerHTML = ' <a href="' + CFG.privacyUrl + '" target="_blank" rel="noopener">' + T.privacy + '</a>';
 
   /* ── Пиксель Meta: только на боевом адресе и только после согласия ── */
   var PIXEL_ID = '2969365016771253';
-  var PIXEL_ON = /\/presentation-forma\./.test(location.pathname);
+  var PIXEL_ON = LIVE;
   function loadPixel() {
     if (window.fbq || !PIXEL_ON) return;
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -69,7 +88,7 @@
   /* ── Черновик: введённое не теряется при обновлении страницы и ошибке сети ── */
   var FIELDS = ['f-name', 'f-contact', 'f-company', 'f-comment'];
   function saveDraft() {
-    var d = { ch: ch, extra: !$('f-extra').hidden };
+    var d = { ch: ch, extra: !$('f-extra').hidden, project: project };
     FIELDS.forEach(function (id) { d[id] = $(id).value; });
     ss('oe_brag_draft', JSON.stringify(d));
   }
@@ -80,9 +99,24 @@
       if (d.ch && CH[d.ch]) { ch = d.ch; var r = form.querySelector('[name=ch][value=' + d.ch + ']'); if (r) r.checked = true; applyChannel(true); }
       FIELDS.forEach(function (id) { if (typeof d[id] === 'string') $(id).value = d[id]; });
       if (d.extra || d['f-company'] || d['f-comment']) toggleExtra(true);
+      if (d.project) setProject(d.project);
     } catch (e) {}
   })();
   form.addEventListener('input', saveDraft);
+  (function fromUrl() {
+    var k = ''; try { k = new URLSearchParams(location.search).get('project') || ''; } catch (e) {}
+    if (k && CFG.projects[k]) setProject(k); else setLangLink();
+  })();
+  document.querySelectorAll('.ask').forEach(function (b) {
+    b.addEventListener('click', function () {
+      setProject(b.dataset.project); saveDraft();
+      if (location.hash !== '#partner-form') history.pushState(null, '', '#partner-form');
+      setLangLink();
+      $('partner-form').scrollIntoView({ block: 'start' });
+      nameI.focus({ preventScroll: true });
+    });
+  });
+  $('f-pick-x').addEventListener('click', function () { setProject(''); saveDraft(); nameI.focus(); });
 
   /* ── Проверка ── */
   function vName() { var m = nameI.value.trim() ? '' : T.errName; setErr(nameI, m); return !m; }
@@ -114,7 +148,7 @@
   function payload() {
     var v = cI.value.trim(), c = CH[ch];
     var isPhone = /^\+?[\d\s\-()]{8,20}$/.test(v);
-    var note = T.channelNote + ' ' + c.name;
+    var note = T.channelNote + ' ' + c.name + (project ? '\n' + T.project + ' ' + CFG.projects[project] : '');
     var extra = $('f-comment').value.trim();
     return {
       name: nameI.value.trim(),
@@ -137,6 +171,14 @@
 
     var data = payload();
     setBusy(true);
+    if (!LIVE) {                                          /* тестовая страница: никуда не отправляем */
+      setTimeout(function () {
+        setBusy(false);
+        if (DEMO_ERR) { var n0 = $('f-net'); n0.hidden = false; n0.focus(); return; }
+        $('ok-demo').hidden = false; showOk();
+      }, 900);
+      return;
+    }
     var ctrl = ('AbortController' in window) ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, TIMEOUT_MS);
     fetch(WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: ctrl ? ctrl.signal : undefined })
@@ -159,10 +201,6 @@
     ss('oe_brag_draft', null);
     form.hidden = true; var ok = $('f-ok'); ok.hidden = false; ok.focus();
   }
-  $('f-again').addEventListener('click', function () {
-    form.reset(); ch = 'email'; applyChannel(false); toggleExtra(false);
-    form.hidden = false; $('f-ok').hidden = true; nameI.focus();
-  });
 
   /* ── Мобильная закреплённая кнопка ── */
   var stick = document.querySelector('.stick');
@@ -174,6 +212,9 @@
     });
     document.querySelectorAll('[data-hide-stick]').forEach(function (el) { io.observe(el); });
   }
+
+  /* ── Логотип: наверх ── */
+  $('toTop').addEventListener('click', function (e) { e.preventDefault(); window.scrollTo(0, 0); });
 
   /* ── Карусель проектов на телефоне ── */
   var cards = $('cards');

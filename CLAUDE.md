@@ -69,10 +69,11 @@ name, company, email, phone, comment, language ('ru' или 'bg'), source.
 - Данные заявки в URL не попадают. Черновик хранится в sessionStorage до успешной отправки.
 
 ## Дизайн «Бряг» (декабрь 2026, утверждён Катрин)
-- `index-bg.html` (BG) и `index.html` (RU) переделаны в стиле «Бряг». Общие файлы: `b/style.css`, `b/form.js`, фото в `b/`.
+- `index.html` — BG (по умолчанию), `index-ru.html` — RU, `index-bg.html` — переадресация на `./` с сохранением ?src, UTM и #раздела.
+- Общая основа стилей `b/brag.css` — та же копия, что в test-general-2 (`b/brag.css`); правки вносить в обе. `b/forma.css`, `b/form.js` — только форма. Фото проектов в `b/`.
 - Шрифты Playfair Display + Sofia Sans; цвета: тёмный #0E2E36, морской #0B6B6B, песок #F4F0E8, акцент #F2B544. Прежний раздел «Дизайн» выше больше не действует.
-- Форма: имя (обязательно) + контакт с выбором канала (Email / WhatsApp / Viber / Telegram); агентство и комментарий по желанию.
-- Ключи для Make прежние: name, company, email, phone, comment, language, source. Email → email; номер или @username мессенджера → phone; канал пишется в начало comment («Канал за връзка: …» / «Канал связи: …»).
+- Форма: имя (обязательно) + один контакт с выбором канала (Email / WhatsApp / Viber / Telegram); агентство и комментарий по желанию. Проект из карточки («Заявете цени за X») виден в анкете, его можно снять; передаётся строкой «Проект: X» в comment, не в source.
+- Ключи для Make прежние: name, company, email, phone, comment, language, source. Email → email; номер или @username мессенджера → phone; канал пишется в начало comment.
+- Реальная отправка в Make и пиксель Meta включаются только на адресах presentation-forma.*. На тестовом адресе заявка не отправляется: показывается успех с пометкой «демонстрация»; `?demo=error` показывает ошибку связи.
 - Нужно проверить в Make/Airtable, что заявка без company и без email проходит.
-- Пиксель Meta и плашка cookies включаются только на адресах presentation-forma.*; на тестовом адресе выключены.
-- Предыдущие версии index.html / index-bg.html — в истории git (коммит c5044e7).
+- Предыдущие версии — в истории git (коммиты c5044e7, a4d485d).

@@ -30,12 +30,14 @@ svg{flex:none}
 .top .btn{padding:0 18px;min-height:44px;font-size:15px}
 
 /* кнопки и ссылки */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border:0;border-radius:10px;background:var(--sea);color:#fff;font:700 17px/1.2 'Sofia Sans',sans-serif;text-decoration:none;text-align:center;cursor:pointer;transition:background .15s,color .15s}
-.btn:hover{background:var(--sea2)}
-.btn.line{background:transparent;border:2px solid var(--sea);color:var(--sea)}
-.btn.line:hover{background:var(--sea);color:#fff}
-.btn.dark{background:var(--ink)}
-.btn.dark:hover{background:#18424C}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border:0;border-radius:10px;background-color:var(--sea);color:#fff;font:700 17px/1.2 'Sofia Sans',sans-serif;text-decoration:none;text-align:center;cursor:pointer;transition:background .15s,color .15s,transform .12s,box-shadow .12s;background-image:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 55%);box-shadow:0 3px 0 #074545,0 8px 18px rgba(11,107,107,.28)}
+.btn:hover{background-color:var(--sea2);transform:translateY(-1px);box-shadow:0 4px 0 #063a3a,0 12px 22px rgba(11,107,107,.32)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #063a3a,0 3px 8px rgba(11,107,107,.25)}
+.btn.line{background:#fff;border:2px solid var(--sea);color:var(--sea);box-shadow:0 2px 0 #C9DCD9}
+.btn.line:hover{background:var(--tint);color:var(--sea);box-shadow:0 3px 0 #BFD6D2}
+.btn.line:active{box-shadow:none}
+.btn.dark{background-color:var(--ink);box-shadow:0 3px 0 #05181D,0 8px 18px rgba(14,46,54,.28)}
+.btn.dark:hover{background-color:#18424C}
 .btn.wait{opacity:.75;cursor:progress}
 .btn.wait::before{content:'';width:16px;height:16px;border:2px solid #fff;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
@@ -141,3 +143,4 @@ svg{flex:none}
   .mosaic figure:nth-child(2){grid-row:span 2}
   .mosaic figcaption{font-size:13px;left:8px;bottom:8px}
 }
+@media(prefers-reduced-motion:reduce){.btn,.btn:hover,.btn:active{transform:none}}
